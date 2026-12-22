@@ -1,4 +1,4 @@
-import { html, $, $$, picture } from '../core/dom.js';
+import { html, $, $$ } from '../core/dom.js';
 import { t } from '../core/i18n.js';
 import { site } from '../config/site.js';
 import { composeMessage, guestsLabel, nightsLabel, validateRequest } from '../services/booking.js';
@@ -13,15 +13,13 @@ let draft = null;
 export default {
   render: () => html`
     <section class="book section" id="book">
-      <div class="book__bg" aria-hidden="true">${picture('bedroom')}</div>
       <div class="container book__grid">
         <header class="book__intro">
-          <p class="eyebrow" data-reveal>${t('book.eyebrow')}</p>
-          <h2 class="display" data-reveal data-reveal-delay="80">${t('book.title')}</h2>
-          <p class="lead" data-reveal data-reveal-delay="160">${t('book.lead')}</p>
+          <h2 class="display">${t('book.title')}</h2>
+          <p class="lead">${t('book.lead')}</p>
         </header>
 
-        <div data-reveal data-reveal-delay="120">
+        <div>
           <form class="book-form" data-booking novalidate>
             <div class="book-form__crown" aria-hidden="true">
               ${logoMark({ size: 40 })}
@@ -43,7 +41,7 @@ export default {
             <label class="field"><span class="field__label">${t('book.name')}</span><input type="text" name="name" autocomplete="off" maxlength="80" /></label>
             <label class="field"><span class="field__label">${t('book.message')}</span><textarea name="message" rows="3" maxlength="500" placeholder="${t('book.messagePlaceholder')}"></textarea></label>
             <p class="book-form__summary" id="book-summary" data-summary aria-live="polite"></p>
-            <button class="btn btn--solid btn--block" type="submit">${t('book.submit')} ${icon('arrow', { size: 18 })}</button>
+            <button class="btn btn--solid btn--block" type="submit">${t('book.submit')}</button>
           </form>
 
           <div class="book-form book-form__done" data-done tabindex="-1" hidden>

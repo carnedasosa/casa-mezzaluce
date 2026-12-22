@@ -11,10 +11,9 @@ export default {
       <div class="container">
         <header class="section-head gallery__head">
           <div>
-            <p class="eyebrow" data-reveal>${t('gallery.eyebrow')}</p>
-            <h2 class="display" data-reveal data-reveal-delay="80">${t('gallery.title')}</h2>
+            <h2 class="display">${t('gallery.title')}</h2>
           </div>
-          <div class="filters" role="group" aria-label="${t('gallery.filter')}" data-reveal data-reveal-delay="160">
+          <div class="filters" role="group" aria-label="${t('gallery.filter')}">
             ${galleryCategories.map(
               (cat) => html`
                 <button class="filters__btn" type="button" data-filter="${cat}" aria-pressed="${cat === 'all'}">

@@ -53,11 +53,10 @@
   padding: 1.1rem 0.25rem;
   border-bottom: 1px solid var(--line);
   cursor: default;
-  transition: padding-left 0.35s var(--ease-out);
 }
 
-.zones__item.is-active {
-  padding-left: 1rem;
+.zones__item.is-active .zones__name {
+  color: var(--accent);
 }
 
 .zones__name {
@@ -65,7 +64,7 @@
   justify-content: space-between;
   font-family: var(--font-display);
   font-size: 1.6rem;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .zones__name span {
@@ -89,7 +88,7 @@
 
 .plan figcaption {
   margin-top: 1rem;
-  font-size: var(--fs-xs);
+  font-size: var(--fs-sm);
   color: var(--text-soft);
   text-align: right;
 }
@@ -111,10 +110,8 @@
 .plan__label,
 .plan__entrance {
   font-family: var(--font-body);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   fill: var(--text-soft);
 }
 
@@ -173,6 +170,5 @@
   .plan__label,
   .plan__entrance {
     font-size: 19px;
-    letter-spacing: 0.04em;
   }
 }

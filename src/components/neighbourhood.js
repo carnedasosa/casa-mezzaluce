@@ -55,13 +55,12 @@ export default {
     <section class="around section section--dark" id="around">
       <div class="container">
         <header class="section-head">
-          <p class="eyebrow" data-reveal>${t('around.eyebrow')}</p>
-          <h2 class="display" data-reveal data-reveal-delay="80">${t('around.title')}</h2>
-          <p class="lead" data-reveal data-reveal-delay="160">${t('around.lead')}</p>
+          <h2 class="display">${t('around.title')}</h2>
+          <p class="lead">${t('around.lead')}</p>
         </header>
 
         <div class="around__grid">
-          <div data-reveal><ol class="places">
+          <div><ol class="places">
             ${placesByDistance().map(
               (place, i) => html`
                 <li>
@@ -71,24 +70,21 @@ export default {
                       <span class="place__name">${t(`around.places.${place.id}.name`)}</span>
                       <span class="place__text">${t(`around.places.${place.id}.text`)}</span>
                     </span>
-                    <span class="place__time">
-                      <strong>${t('around.minutes', { n: place.minutes })}</strong>
-                      <small>${t(`around.kinds.${place.kind}`)}</small>
-                    </span>
+                    <span class="place__time">${t('around.minutes', { n: place.minutes })}</span>
                   </button>
                 </li>`,
             )}
           </ol>
             <p class="around__note">${t('around.walk')}</p></div>
-          <div class="map arch-soft" data-map role="region" aria-label="${t('around.mapLabel')}" data-reveal data-reveal-delay="120"></div>
+          <div class="map arch-soft" data-map role="region" aria-label="${t('around.mapLabel')}"></div>
         </div>
 
         <div class="day">
-          <h3 class="day__title" data-reveal>${t('around.dayTitle')}</h3>
+          <h3 class="day__title">${t('around.dayTitle')}</h3>
           <ol class="day__line">
             ${dayPlan.map(
-              (step, i) => html`
-                <li class="day__step" data-reveal data-reveal-delay="${i * 70}">
+              (step) => html`
+                <li class="day__step">
                   <time class="day__time">${step.time}</time>
                   <p class="day__name">${t(`around.day.${step.id}.title`)}</p>
                   <p class="day__text">${t(`around.day.${step.id}.text`)}</p>

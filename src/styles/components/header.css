@@ -1,8 +1,8 @@
 .demo-bar {
   padding: 0.5rem var(--gutter);
-  background: var(--grafite);
+  background: var(--persiana);
   color: var(--on-dark);
-  font-size: var(--fs-xs);
+  font-size: var(--fs-sm);
   text-align: center;
 }
 
@@ -30,13 +30,24 @@
     box-shadow 0.4s var(--ease-out);
 }
 
-/* Lo sfondo sfocato sta su uno pseudo-elemento: un backdrop-filter sull'header
-   diventerebbe il containing block del menu mobile (position: fixed),
-   che verrebbe ritagliato all'altezza dell'header. */
+/* In cima l'intestazione sta sul mattone dell'apertura: testo chiaro.
+   Scorrendo, o con il menu aperto, prende lo sfondo della pagina. */
+.header {
+  color: var(--calce);
+}
+
+.header.is-scrolled,
+.header.is-open {
+  color: var(--text);
+}
+
+.header:not(.is-scrolled, .is-open) .header__cta {
+  background: var(--calce);
+  color: var(--mattone);
+}
+
 .header.is-scrolled::before {
-  background: rgb(245 239 230 / 0.86);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: var(--calce);
   box-shadow: 0 1px 0 var(--line);
 }
 
@@ -51,14 +62,6 @@
   display: flex;
   align-items: center;
   gap: 0.8rem;
-  color: var(--grafite);
-}
-
-.brand__divider {
-  width: 1px;
-  height: 28px;
-  background: currentColor;
-  opacity: 0.4;
 }
 
 .brand__name {
@@ -69,13 +72,6 @@
   letter-spacing: 0.18em;
   text-transform: uppercase;
   line-height: 1;
-}
-
-.brand__name small {
-  font-size: 0.6rem;
-  letter-spacing: 0.5em;
-  margin-top: 0.3rem;
-  opacity: 0.7;
 }
 
 .nav {
@@ -118,22 +114,20 @@
 
 .lang {
   display: flex;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 3px;
+  gap: 0.25rem;
 }
 
 .lang__btn {
-  font-size: var(--fs-xs);
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  font-size: var(--fs-sm);
   font-weight: 600;
-  padding: 0.3rem 0.65rem;
-  border-radius: 999px;
-  color: var(--text-soft);
 }
 
 .lang__btn[aria-pressed='true'] {
-  background: var(--grafite);
-  color: var(--calce);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
 }
 
 .burger {
@@ -148,7 +142,7 @@
   left: 11px;
   right: 11px;
   height: 1.5px;
-  background: var(--grafite);
+  background: currentColor;
   transition: transform 0.4s var(--ease-out);
 }
 
@@ -230,11 +224,6 @@
 }
 
 @media (max-width: 480px) {
-  .brand__divider,
-  .brand__name small {
-    display: none;
-  }
-
   .brand__name {
     font-size: 1.1rem;
   }

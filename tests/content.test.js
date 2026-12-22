@@ -38,10 +38,10 @@ describe('traduzioni', () => {
   it('coprono tutti i contenuti in src/data', () => {
     const keys = [
       ...rooms.flatMap((r) => [`rooms.${r.id}.name`, `rooms.${r.id}.title`, `rooms.${r.id}.text`, ...r.facts.map((f) => `facts.${f}`)]),
-      ...amenityGroups.flatMap((g) => [`amenities.groups.${g.id}`, ...g.items.map((i) => `amenities.items.${i.id}`)]),
+      ...amenityGroups.flatMap((g) => [`amenities.groups.${g.id}`, ...g.items.map((id) => `amenities.items.${id}`)]),
       ...galleryCategories.map((c) => `gallery.filters.${c}`),
       ...gallery.map((p) => `gallery.photos.${p.src}`),
-      ...places.flatMap((p) => [`around.places.${p.id}.name`, `around.places.${p.id}.text`, `around.kinds.${p.kind}`]),
+      ...places.flatMap((p) => [`around.places.${p.id}.name`, `around.places.${p.id}.text`]),
       ...dayPlan.flatMap((s) => [`around.day.${s.id}.title`, `around.day.${s.id}.text`]),
       ...[...sleepingZones, ...otherZones].map((z) => `sleep.zones.${z.id}`),
       ...faq.flatMap((id) => [`faq.items.${id}.q`, `faq.items.${id}.a`]),

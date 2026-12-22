@@ -25,25 +25,21 @@ export default {
   motto: 'Qui il sole entra una riga alla volta',
 
   hero: {
-    kicker: 'Casa vacanze · Bari',
     titleTop: 'Ombra & luce',
     titleBottom: 'a passi dal lungomare',
-    lead: 'Due camere al terzo piano nel quartiere Madonnella, tra persiane verdi, cementine e un balcone che guarda verso il mare.',
+    lead: 'Casa vacanze a Bari, nel quartiere Madonnella: due camere al terzo piano, tra persiane verdi, cementine e un balcone che guarda verso il mare.',
     ctaBook: 'Scegli le date',
     ctaTour: 'Entra in casa',
-    scroll: 'Scorri',
-    stats: { guests: 'ospiti', sqm: 'm² di spazio', walk: 'min dal lungomare' },
+    facts: '{guests} ospiti, {sqm} m², {walk} minuti a piedi dal lungomare.',
     alt: 'Il soggiorno al mattino, con le persiane verdi socchiuse e il sole sul divano',
   },
 
   intro: {
-    eyebrow: 'Benvenuti',
     title: 'A Bari il primo pomeriggio si chiama controra.',
     body: 'È l’ora in cui le strade si svuotano e le persiane si chiudono. Casa Mezzaluce è pensata intorno a quell’ora: muri bianchi, cementine fresche sotto i piedi e una luce a righe che si sposta da una stanza all’altra.',
-    signature: 'Buona controra.',
   },
 
-  story: { eyebrow: 'La casa', title: 'Una stanza alla volta' },
+  story: { title: 'Una stanza alla volta' },
 
   rooms: {
     living: {
@@ -90,7 +86,6 @@ export default {
   },
 
   sleep: {
-    eyebrow: 'Posti letto',
     title: 'Chi dorme dove',
     lead: 'Quattro posti in due camere. Scegli una camera per vederla sulla pianta.',
     guests: '{n} ospiti',
@@ -102,7 +97,6 @@ export default {
   },
 
   amenities: {
-    eyebrow: 'Servizi',
     title: 'In casa trovi',
     groups: { comfort: 'Per stare bene', kitchen: 'In cucina', sleep: 'Letto e bagno', building: 'Nel palazzo' },
     items: {
@@ -125,7 +119,6 @@ export default {
   },
 
   gallery: {
-    eyebrow: 'Foto',
     title: 'Guardati intorno',
     note: 'Immagini create con l’intelligenza artificiale.',
     filter: 'Filtra le foto',
@@ -150,13 +143,11 @@ export default {
   },
 
   around: {
-    eyebrow: 'Dintorni',
     title: 'Il mare da una parte, il centro dall’altra',
     lead: 'Madonnella è un quartiere vero, tra il teatro Petruzzelli e la spiaggia cittadina. Il cerchio sulla mappa indica la zona: un indirizzo non c’è, perché la casa è inventata.',
     minutes: '{n} min',
     walk: 'Minuti a piedi stimati dal centro della zona.',
     zone: 'Zona indicativa',
-    kinds: { culture: 'Cultura', sea: 'Mare', history: 'Storia', night: 'Sera', transport: 'Trasporti' },
     mapLabel: 'Mappa dei dintorni',
     mapError: 'La mappa non si è caricata. I tempi a piedi nell’elenco restano validi.',
     places: {
@@ -182,10 +173,9 @@ export default {
   },
 
   info: {
-    eyebrow: 'Informazioni',
     title: 'Prima di partire',
-    checkin: { title: 'Arrivo', text: 'Dalle {from} alle {to}.' },
-    checkout: { title: 'Partenza', text: 'Entro le {time}.' },
+    checkin: { title: 'Arrivo' },
+    checkout: { title: 'Partenza' },
     selfcheckin: { title: 'Arrivo autonomo', text: 'Sulla porta c’è una tastiera: si entra con un codice, senza appuntamento per le chiavi.' },
     lift: { title: 'Terzo piano', text: 'C’è l’ascensore, comodo con valigie e passeggini.' },
     arrive: {
@@ -199,7 +189,6 @@ export default {
     title: 'Domande frequenti',
     items: {
       real: { q: 'Posso prenotare davvero?', a: 'No. Casa Mezzaluce è inventata e il sito è un progetto dimostrativo. Il modulo mostra come funzionerebbe una richiesta, ma non la invia.' },
-      airport: { q: 'Come si arriva dall’aeroporto?', a: 'In treno fino a Bari Centrale, poi a piedi o in taxi.' },
       early: { q: 'Si può arrivare prima delle 15:00?', a: 'Se la casa è pronta sì. Basta scriverlo nel messaggio.' },
       kids: { q: 'Va bene per chi viaggia con bambini?', a: 'Sì: la camera doppia ha due letti singoli e il palazzo ha l’ascensore.' },
       shutters: { q: 'Perché tutte queste persiane?', a: 'A Bari d’estate servono: tengono fuori il caldo e lasciano passare l’aria. Nella controra, il primo pomeriggio, si chiudono e si riposa.' },
@@ -207,7 +196,6 @@ export default {
   },
 
   book: {
-    eyebrow: 'Prenota',
     title: 'Quando arrivi?',
     lead: 'Compila il modulo e guarda la richiesta che ne esce. È una simulazione: non viene inviato né salvato nulla.',
     checkin: 'Arrivo',

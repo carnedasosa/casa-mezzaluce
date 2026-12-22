@@ -1,4 +1,4 @@
-/* Elementi riutilizzabili: bottoni, chip, campi */
+/* Elementi riutilizzabili: bottoni e campi */
 
 .btn {
   display: inline-flex;
@@ -7,24 +7,15 @@
   gap: 0.6rem;
   min-height: 52px;
   padding: 0 1.6rem;
-  border-radius: 999px;
-  font-size: var(--fs-sm);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-md);
   font-weight: 600;
-  letter-spacing: 0.02em;
   border: 1px solid transparent;
   transition:
     background-color 0.3s var(--ease-out),
     color 0.3s var(--ease-out),
     border-color 0.3s var(--ease-out),
     transform 0.3s var(--ease-out);
-}
-
-.btn .icon {
-  transition: transform 0.3s var(--ease-out);
-}
-
-.btn:hover .icon--arrow {
-  transform: translateX(4px);
 }
 
 .btn--solid {
@@ -34,6 +25,15 @@
 
 .btn--solid:hover {
   background: var(--accent-hover);
+}
+
+.btn--light {
+  background: var(--calce);
+  color: var(--mattone);
+}
+
+.btn--light:hover {
+  background: var(--calce-2);
 }
 
 .btn--ghost {
@@ -46,7 +46,7 @@
 }
 
 .btn--ghost-light {
-  border-color: rgb(245 239 230 / 0.35);
+  border-color: rgb(247 248 244 / 0.6);
   color: var(--calce);
 }
 
@@ -64,32 +64,14 @@
   width: 100%;
 }
 
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.chip {
-  padding: 0.35rem 0.85rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  font-size: var(--fs-xs);
-  font-weight: 500;
-  color: var(--text-soft);
-}
-
 .field {
   display: grid;
   gap: 0.4rem;
 }
 
 .field__label {
-  font-size: var(--fs-xs);
+  font-size: var(--fs-sm);
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-soft);
 }
 
 .field input,
@@ -108,8 +90,14 @@
 
 .field input:focus,
 .field textarea:focus {
-  outline: none;
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
   border-color: var(--accent);
+}
+
+.field ::placeholder {
+  color: var(--text-soft);
+  opacity: 1;
 }
 
 .icon {

@@ -11,18 +11,14 @@
   height: 210vh;
 }
 
-/* Su desktop il contenitore non esiste per il layout: figura e badge
-   si posizionano rispetto all'area sticky. */
-.hero__visual {
-  display: contents;
-}
-
 .hero__sticky {
   position: sticky;
   top: 0;
   height: 100vh;
   min-height: 640px;
   overflow: hidden;
+  background: var(--mattone);
+  color: var(--calce);
 }
 
 .hero__copy {
@@ -45,7 +41,7 @@
 
 .hero__title {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 600;
   font-size: var(--fs-hero);
   line-height: 0.92;
   letter-spacing: -0.02em;
@@ -56,10 +52,9 @@
   display: block;
 }
 
-.hero__line--italic {
-  font-style: italic;
-  color: var(--accent);
-  font-size: 0.72em;
+.hero__line--second {
+  font-size: 0.66em;
+  line-height: 1;
   margin-top: 0.15em;
 }
 
@@ -83,8 +78,8 @@
   transform: none;
 }
 
-.hero__kicker,
 .hero__lead,
+.hero__facts,
 .hero__actions {
   opacity: 0;
   transform: translateY(16px);
@@ -97,8 +92,14 @@
   margin-top: 2rem;
   max-width: 30rem;
   font-size: var(--fs-lg);
-  color: var(--text-soft);
+  text-wrap: pretty;
   transition-delay: 0.9s;
+}
+
+.hero__facts {
+  margin-top: 2rem;
+  font-weight: 600;
+  transition-delay: 1.15s;
 }
 
 .hero__actions {
@@ -109,7 +110,7 @@
   transition-delay: 1.05s;
 }
 
-.hero.is-ready :is(.hero__kicker, .hero__lead, .hero__actions) {
+.hero.is-ready :is(.hero__lead, .hero__facts, .hero__actions) {
   opacity: 1;
   transform: none;
 }
@@ -151,87 +152,6 @@
   }
 }
 
-.badge {
-  position: absolute;
-  z-index: 3;
-  left: calc(var(--side) - 70px);
-  bottom: calc(16vh + 40px);
-  width: 150px;
-  height: 150px;
-  border-radius: 50%;
-  background: var(--calce);
-  opacity: calc(1 - var(--p) * 3);
-}
-
-.badge text {
-  transform-box: view-box;
-  transform-origin: center;
-  animation: spin 24s linear infinite;
-  font-family: var(--font-body);
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  fill: var(--mattone);
-}
-
-.badge__mark {
-  fill: none;
-  stroke: var(--mattone);
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.hero__stats {
-  display: flex;
-  gap: clamp(1.5rem, 4vw, 3.5rem);
-  margin-top: clamp(2rem, 5vh, 3.5rem);
-  opacity: 0;
-  transition: opacity 1s var(--ease-out) 1.2s;
-}
-
-.hero.is-ready .hero__stats {
-  opacity: 1;
-}
-
-.hero__stats li {
-  display: grid;
-}
-
-.hero__stats strong {
-  font-family: var(--font-display);
-  font-size: 2.6rem;
-  font-weight: 500;
-  line-height: 1;
-}
-
-.hero__stats span {
-  font-size: var(--fs-xs);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--text-soft);
-}
-
-.hero__scroll {
-  position: absolute;
-  z-index: 2;
-  right: var(--gutter);
-  bottom: 5vh;
-  font-size: var(--fs-xs);
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--calce);
-  writing-mode: vertical-rl;
-  opacity: calc(1 - var(--p) * 3);
-}
-
 /* Mobile e tablet: layout impilato, niente scroll-pinning */
 @media (max-width: 900px) {
   .hero {
@@ -257,15 +177,10 @@
     max-width: none;
   }
 
-  .hero__visual {
-    display: block;
-    position: relative;
-    margin: 2.5rem var(--gutter) 0;
-  }
-
   .hero__arch {
     position: relative;
     inset: auto;
+    margin: 2.5rem var(--gutter) 0;
     aspect-ratio: 4 / 5;
     clip-path: none;
     border-radius: 999px 999px var(--radius) var(--radius);
@@ -274,18 +189,5 @@
 
   .hero__arch img {
     transform: none;
-  }
-
-  .badge {
-    left: auto;
-    right: -0.5rem;
-    bottom: -1.5rem;
-    width: 110px;
-    height: 110px;
-  }
-
-
-  .hero__scroll {
-    display: none;
   }
 }

@@ -49,11 +49,10 @@ export default {
       <section class="sleeping section section--tinted" id="sleep">
         <div class="container sleeping__grid">
           <header class="section-head">
-            <p class="eyebrow" data-reveal>${t('sleep.eyebrow')}</p>
-            <h2 class="display" data-reveal data-reveal-delay="80">${t('sleep.title')}</h2>
-            <p class="lead" data-reveal data-reveal-delay="160">${t('sleep.lead')}</p>
+            <h2 class="display">${t('sleep.title')}</h2>
+            <p class="lead">${t('sleep.lead')}</p>
 
-            <div class="guests" data-reveal data-reveal-delay="200">
+            <div class="guests">
               <p class="guests__label">${t('sleep.total')}: <strong>${guestLabel(total)}</strong></p>
               <div class="guests__dots">
                 ${sleepingZones.map((zone) =>
@@ -62,7 +61,7 @@ export default {
               </div>
             </div>
 
-            <ul class="zones" data-reveal data-reveal-delay="240">
+            <ul class="zones">
               ${sleepingZones.map(
                 (zone) => html`
                   <li class="zones__item" data-zone-item="${zone.id}">
@@ -73,8 +72,8 @@ export default {
             </ul>
           </header>
 
-          <figure class="plan" data-reveal data-reveal-delay="120">
-            <svg viewBox="0 0 600 330" role="group" aria-label="${t('sleep.eyebrow')}">
+          <figure class="plan">
+            <svg viewBox="0 0 600 330" role="group" aria-label="${t('sleep.title')}">
               <rect class="plan__walls" x="10" y="10" width="580" height="310" rx="10" />
               ${otherZones.map((zone) => zoneSvg(zone, false))}
               ${sleepingZones.map((zone) => zoneSvg(zone, true))}

@@ -25,25 +25,21 @@ export default {
   motto: 'Here the sun comes in line by line',
 
   hero: {
-    kicker: 'Holiday home · Bari',
     titleTop: 'Shade & light',
     titleBottom: 'steps from the seafront',
-    lead: 'Two bedrooms on the third floor in the Madonnella district, with green shutters, cement tiles and a balcony that looks towards the sea.',
+    lead: 'A holiday home in Bari, in the Madonnella district: two bedrooms on the third floor, with green shutters, cement tiles and a balcony that looks towards the sea.',
     ctaBook: 'Choose your dates',
     ctaTour: 'Step inside',
-    scroll: 'Scroll',
-    stats: { guests: 'guests', sqm: 'm² of space', walk: 'min to the seafront' },
+    facts: '{guests} guests, {sqm} m², {walk} minutes on foot from the seafront.',
     alt: 'The living room in the morning, with green shutters ajar and sunlight on the sofa',
   },
 
   intro: {
-    eyebrow: 'Welcome',
     title: 'In Bari, early afternoon is called controra.',
     body: 'It is the hour when the streets empty and the shutters close. Casa Mezzaluce is designed around that hour: white walls, cool cement tiles underfoot and striped light that moves from room to room.',
-    signature: 'Enjoy your controra.',
   },
 
-  story: { eyebrow: 'The home', title: 'One room at a time' },
+  story: { title: 'One room at a time' },
 
   rooms: {
     living: {
@@ -90,7 +86,6 @@ export default {
   },
 
   sleep: {
-    eyebrow: 'Sleeping',
     title: 'Who sleeps where',
     lead: 'Four people in two bedrooms. Choose a bedroom to see it on the plan.',
     guests: '{n} guests',
@@ -102,7 +97,6 @@ export default {
   },
 
   amenities: {
-    eyebrow: 'Amenities',
     title: 'What you will find',
     groups: { comfort: 'Comfort', kitchen: 'In the kitchen', sleep: 'Bed and bath', building: 'In the building' },
     items: {
@@ -125,7 +119,6 @@ export default {
   },
 
   gallery: {
-    eyebrow: 'Photos',
     title: 'Have a look around',
     note: 'Images created with artificial intelligence.',
     filter: 'Filter photos',
@@ -150,13 +143,11 @@ export default {
   },
 
   around: {
-    eyebrow: 'Around',
     title: 'The sea on one side, the centre on the other',
     lead: 'Madonnella is a real district, between the Petruzzelli theatre and the city beach. The circle on the map shows the area: there is no address, because the home is fictional.',
     minutes: '{n} min',
     walk: 'Estimated walking time from the centre of the area.',
     zone: 'Approximate area',
-    kinds: { culture: 'Culture', sea: 'Sea', history: 'History', night: 'Evening', transport: 'Transport' },
     mapLabel: 'Map of the area',
     mapError: 'The map did not load. The walking times in the list are still valid.',
     places: {
@@ -182,10 +173,9 @@ export default {
   },
 
   info: {
-    eyebrow: 'Information',
     title: 'Before you travel',
-    checkin: { title: 'Arrival', text: 'From {from} to {to}.' },
-    checkout: { title: 'Departure', text: 'By {time}.' },
+    checkin: { title: 'Arrival' },
+    checkout: { title: 'Departure' },
     selfcheckin: { title: 'Self check-in', text: 'There is a keypad on the door: you enter with a code, with no appointment for the keys.' },
     lift: { title: 'Third floor', text: 'There is a lift, handy with suitcases and pushchairs.' },
     arrive: {
@@ -199,7 +189,6 @@ export default {
     title: 'Frequently asked questions',
     items: {
       real: { q: 'Can I really book?', a: 'No. Casa Mezzaluce is fictional and this website is a demo project. The form shows how a request would work, but does not send it.' },
-      airport: { q: 'How do I get here from the airport?', a: 'By train to Bari Centrale, then on foot or by taxi.' },
       early: { q: 'Can I arrive before 15:00?', a: 'Yes, if the home is ready. Just say so in your message.' },
       kids: { q: 'Is it suitable for children?', a: 'Yes: the twin bedroom has two single beds and the building has a lift.' },
       shutters: { q: 'Why all these shutters?', a: 'In a Bari summer you need them: they keep the heat out and let the air in. During controra, the early afternoon, you close them and rest.' },
@@ -207,7 +196,6 @@ export default {
   },
 
   book: {
-    eyebrow: 'Book',
     title: 'When are you coming?',
     lead: 'Fill in the form to see the request it creates. This is a simulation: nothing is sent or saved.',
     checkin: 'Arrival',

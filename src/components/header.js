@@ -12,8 +12,7 @@ export default {
       <div class="header__inner container">
         <a class="brand" href="#top" aria-label="${site.name}">
           ${logoMark({ size: 36 })}
-          <span class="brand__divider" aria-hidden="true"></span>
-          <span class="brand__name">Mezzaluce<small>Bari</small></span>
+          <span class="brand__name">Mezzaluce</span>
         </a>
 
         <nav class="nav" id="site-nav" aria-label="${t('nav.menu')}">

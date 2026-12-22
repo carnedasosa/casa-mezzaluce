@@ -7,12 +7,12 @@ export default {
   render: () => html`
     <footer class="footer">
       <div class="container">
-        <p class="footer__motto" data-reveal>${t('motto')}.</p>
+        <p class="footer__motto">${t('motto')}.</p>
 
         <div class="footer__grid">
           <div class="footer__brand">
             ${logoMark({ size: 52 })}
-            <p class="footer__name"><em>Casa</em> Mezzaluce</p>
+            <p class="footer__name">Casa Mezzaluce</p>
             <p class="footer__tagline">${t('footer.district')}</p>
           </div>
           <div>
@@ -36,7 +36,7 @@ export default {
 
         <div class="footer__bottom">
           <p>${t('footer.demo')}</p>
-          <a href="#top">${t('footer.top')} ↑</a>
+          <a href="#top">${t('footer.top')}</a>
         </div>
       </div>
     </footer>

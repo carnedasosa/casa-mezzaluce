@@ -7,40 +7,30 @@ import { icon } from './icons.js';
 
 const { stay } = site;
 
-const card = (iconName, title, body, delay) => html`
-  <article class="info-card" data-reveal data-reveal-delay="${delay}">
-    <span class="info-card__icon">${icon(iconName)}</span>
-    <h3 class="info-card__title">${title}</h3>
-    <div class="info-card__body">${body}</div>
-  </article>
+/** Una riga: a sinistra di cosa si parla, a destra cosa serve sapere. */
+const row = (title, body) => html`
+  <div class="info__row">
+    <dt>${title}</dt>
+    <dd>${body}</dd>
+  </div>
 `;
 
 export default {
   render: () => html`
     <section class="info section section--tinted" id="info">
       <div class="container">
-        <header class="section-head">
-          <p class="eyebrow" data-reveal>${t('info.eyebrow')}</p>
-          <h2 class="display" data-reveal data-reveal-delay="80">${t('info.title')}</h2>
-        </header>
+        <h2 class="display">${t('info.title')}</h2>
 
         <div class="info__grid">
-          ${card('clock', t('info.checkin.title'), html`<p class="info-card__big">${stay.checkIn.from}–${stay.checkIn.to}</p><p>${t('info.checkin.text', stay.checkIn)}</p>`, 0)}
-          ${card('clock', t('info.checkout.title'), html`<p class="info-card__big">${stay.checkOut}</p><p>${t('info.checkout.text', { time: stay.checkOut })}</p>`, 80)}
-          ${card('key', t('info.selfcheckin.title'), html`<p>${t('info.selfcheckin.text')}</p>`, 160)}
-          ${card('lift', t('info.lift.title'), html`<p>${t('info.lift.text')}</p>`, 240)}
+          <dl class="info__list">
+            ${row(t('info.checkin.title'), html`<span class="info__time">${stay.checkIn.from}–${stay.checkIn.to}</span>`)}
+            ${row(t('info.checkout.title'), html`<span class="info__time">${stay.checkOut}</span>`)}
+            ${row(t('info.selfcheckin.title'), t('info.selfcheckin.text'))}
+            ${row(t('info.lift.title'), t('info.lift.text'))}
+            ${row(t('info.arrive.title'), html`<p>${t('info.arrive.airport')}</p><p>${t('info.arrive.train', { n: minutesTo('stazione') })}</p>`)}
+          </dl>
 
-          <article class="info-card info-card--wide" data-reveal>
-            <span class="info-card__icon">${icon('pin')}</span>
-            <h3 class="info-card__title">${t('info.arrive.title')}</h3>
-            <p class="info-card__address">${t('footer.district')}</p>
-            <ul class="arrive">
-              <li>${icon('plane', { size: 20 })}<span>${t('info.arrive.airport')}</span></li>
-              <li>${icon('train', { size: 20 })}<span>${t('info.arrive.train', { n: minutesTo('stazione') })}</span></li>
-            </ul>
-          </article>
-
-          <div class="faq info-card--wide" data-reveal>
+          <div class="faq">
             <h3 class="faq__title">${t('faq.title')}</h3>
             ${faq.map(
               (id) => html`

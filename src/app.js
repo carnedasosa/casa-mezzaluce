@@ -1,5 +1,4 @@
 import { t, getLang, onLangChange } from './core/i18n.js';
-import { observeReveals } from './core/motion.js';
 import { $ } from './core/dom.js';
 
 import header from './components/header.js';
@@ -35,7 +34,6 @@ function render(root) {
   root.innerHTML = `${header.render()}<main id="main" tabindex="-1">${pageSections.map((s) => s.render()).join('')}</main>${footer.render()}`;
 
   cleanups = allComponents.map((component) => component.mount?.(root));
-  cleanups.push(observeReveals(root));
   updateDocumentMeta();
 }
 

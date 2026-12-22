@@ -8,13 +8,13 @@ Il sito di una casa vacanze a Bari, in italiano e inglese. **La casa è inventat
 
 ## L'idea
 
-L'arco è la forma che torna in tutta la pagina: nelle foto, nelle schede, nella mappa e nel modulo. I colori sono calce, terracotta e legno.
+L'arco è la forma che torna in tutta la pagina: nelle foto, nella mappa e nel modulo. I colori vengono dalla casa: il bianco della calce, il mattone, il verde delle persiane e il senape della poltrona.
 
 Nell'apertura la foto parte dentro un arco e si allarga a tutto schermo mentre si scorre. Più sotto le stanze si raccontano una alla volta: il testo scorre, la foto resta ferma e cambia con la stanza.
 
 | Le stanze | I dintorni |
 |---|---|
-| ![La cucina nel racconto delle stanze](docs/stanze.jpg) | ![Luoghi vicini e mappa della zona](docs/dintorni.jpg) |
+| ![Il bagno nel racconto delle stanze](docs/stanze.jpg) | ![Luoghi vicini e mappa della zona](docs/dintorni.jpg) |
 
 ## Cosa c'è
 
@@ -27,7 +27,7 @@ Nell'apertura la foto parte dentro un arco e si allarga a tutto schermo mentre s
 
 - **JavaScript senza framework, con Vite.** È una pagina sola con poche parti interattive. Ogni sezione è un modulo con `render()` e, se serve, `mount()`.
 - **Testi separati dal codice**, in `src/i18n`. Un test controlla che le due lingue abbiano le stesse voci e le stesse variabili.
-- **Animazioni senza librerie**: l'arco che si allarga è un `clip-path` guidato da una variabile CSS, aggiornata allo scorrimento da `src/core/motion.js`.
+- **Una sola animazione importante, senza librerie**: l'arco che si allarga è un `clip-path` guidato da una variabile CSS, aggiornata allo scorrimento da `src/core/motion.js`.
 - **Mappa caricata solo quando serve**: Leaflet arriva quando ci si avvicina alla sezione.
 - **Date calcolate in UTC**, così il cambio dell'ora non aggiunge e non toglie notti.
 - **Tempi a piedi stimati** dalla distanza in linea d'aria, allungata per tenere conto delle strade. Non sono percorsi veri.
