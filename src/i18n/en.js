@@ -1,0 +1,238 @@
+export default {
+  meta: {
+    title: 'Casa Mezzaluce, a fictional holiday home in Bari',
+    description: 'Demo website for a fictional holiday home in the Madonnella district of Bari, Italy. The home does not exist and cannot be booked.',
+  },
+
+  demo: {
+    bar: 'Demo project: this home does not exist.',
+    code: 'See the code',
+  },
+
+  nav: {
+    skip: 'Skip to content',
+    story: 'The home',
+    sleep: 'Sleeping',
+    gallery: 'Photos',
+    around: 'Around',
+    info: 'Info',
+    book: 'Book',
+    menu: 'Menu',
+    close: 'Close',
+    lang: 'Language',
+  },
+
+  hero: {
+    title: 'The home that changes with the light',
+    lead: 'Two bedrooms on the third floor in the Madonnella district, a {n}-minute walk from the Bari seafront.',
+    ctaBook: 'Choose your dates',
+    ctaTour: 'See the rooms',
+    chooser: 'Choose the time',
+    alt: {
+      morning: 'The living room in the morning, with green shutters ajar and sunlight on the sofa',
+      afternoon: 'The same living room in the early afternoon: closed shutters and stripes of sun on the floor',
+      evening: 'The same living room in the evening, with open shutters and the lamp on',
+    },
+  },
+
+  moments: {
+    morning: { name: 'Morning', time: '9:00', text: 'Shutters ajar, the first sun reaches the sofa.' },
+    afternoon: { name: 'Controra', time: '14:30', text: 'Too hot outside. Close the shutters and rest.' },
+    evening: { name: 'Evening', time: '21:00', text: 'Everything opens again and the lamp goes on.' },
+  },
+
+  intro: {
+    title: 'In Bari, early afternoon is called controra.',
+    body: 'It is the hour when the streets empty and the shutters close. Casa Mezzaluce is designed around that hour: white walls, cool cement tiles underfoot and striped light that moves from room to room.',
+    facts: { guests: 'guests', bedrooms: 'bedrooms', sqm: 'm²', floor: 'floor, with a lift' },
+    alt: 'Stripes of sunlight on the cement tiles, next to the mustard armchair',
+  },
+
+  story: { title: 'One room at a time' },
+
+  rooms: {
+    living: {
+      name: 'Living room',
+      text: 'The French window opens onto the balcony and sets the light for the whole room. Linen sofa, mustard armchair and a coffee table with lemons.',
+    },
+    kitchen: {
+      name: 'Kitchen',
+      text: 'Cabinets as green as the shutters, a marble worktop and an oak table for four. Everything you need for a slow breakfast or a proper dinner.',
+    },
+    bedroom: {
+      name: 'Main bedroom',
+      text: 'A double bed with an oak headboard and linen sheets. You can adjust the shutters from the bed, almost without getting up.',
+    },
+    twin: {
+      name: 'Twin bedroom',
+      text: 'Two single beds and a desk under the window. Good for children, for two friends or for anyone with work to finish.',
+    },
+    bath: {
+      name: 'Bathroom',
+      text: 'Sage green tiles, a walk-in shower and a real window, with its own green shutter.',
+    },
+  },
+
+  facts: {
+    balcony: 'Balcony',
+    tiles: 'Cement tiles',
+    ac: 'Air conditioning',
+    induction: 'Induction hob',
+    oven: 'Oven',
+    table: 'Table for four',
+    double: 'Double bed',
+    shutters: 'Adjustable shutters',
+    singles: 'Two single beds',
+    desk: 'Desk',
+    shower: 'Walk-in shower',
+    dryer: 'Hairdryer',
+    window: 'Window',
+  },
+
+  sleep: {
+    title: 'Who sleeps where',
+    lead: 'Four people in two bedrooms. Choose a bedroom to see it on the plan.',
+    guests: '{n} guests',
+    guest: '{n} guest',
+    plan: 'Floor plan',
+    zones: { bedroom: 'Main bedroom', twin: 'Twin bedroom', living: 'Living room', kitchen: 'Kitchen', bath: 'Bathroom', hall: 'Hallway', balcony: 'Balcony' },
+    beds: { double: 'One double bed', twin: 'Two single beds' },
+    note: 'Fictional plan, not to scale.',
+  },
+
+  amenities: {
+    title: 'What you will find',
+    groups: { comfort: 'Comfort', kitchen: 'In the kitchen', sleep: 'Bed and bath', building: 'In the building' },
+    items: {
+      wifi: 'Wi-Fi',
+      ac: 'Air conditioning',
+      workspace: 'Desk',
+      shutters: 'Shutters on the windows',
+      induction: 'Induction hob',
+      oven: 'Oven',
+      fridge: 'Fridge',
+      washer: 'Washing machine',
+      linen: 'Linen sheets',
+      towels: 'Towels',
+      courtesy: 'Soap and shampoo',
+      dryer: 'Hairdryer',
+      lift: 'Lift',
+      selfcheckin: 'Keypad entry',
+      bikes: 'Bike storage in the courtyard',
+    },
+  },
+
+  gallery: {
+    title: 'Have a look around',
+    note: 'Images created with artificial intelligence.',
+    filter: 'Filter photos',
+    filters: { all: 'All', living: 'Living room', kitchen: 'Kitchen', bedroom: 'Bedrooms', bath: 'Bathroom', details: 'Details' },
+    open: 'Enlarge',
+    close: 'Close',
+    prev: 'Previous photo',
+    next: 'Next photo',
+    photos: {
+      'living-afternoon': 'The living room during controra',
+      'living-evening': 'The living room in the evening',
+      balcony: 'The balcony in the morning',
+      breakfast: 'Focaccia and coffee in the kitchen',
+      linen: 'Linen and lavender on the double bed',
+      bath: 'The sage green bathroom',
+      bedroom: 'The main bedroom',
+      twin: 'The twin bedroom',
+      hall: 'The entrance hall',
+      kitchen: 'The kitchen',
+      floor: 'Sunlight on the cement tiles',
+    },
+  },
+
+  around: {
+    title: 'The sea on one side, the centre on the other',
+    lead: 'Madonnella is a real district, between the Petruzzelli theatre and the city beach. The circle on the map shows the area: there is no address, because the home is fictional.',
+    minutes: '{n} min',
+    walk: 'Estimated walking time from the centre of the area.',
+    zone: 'Approximate area',
+    mapLabel: 'Map of the area',
+    mapError: 'The map did not load. The walking times in the list are still valid.',
+    places: {
+      pinacoteca: { name: 'Corrado Giaquinto Art Gallery', text: 'Apulian painting in a palace on the seafront.' },
+      panepomodoro: { name: 'Pane e Pomodoro', text: 'The city beach.' },
+      petruzzelli: { name: 'Teatro Petruzzelli', text: 'The grand red theatre, reopened in 2009.' },
+      lanze: { name: 'Molo San Nicola', text: 'Locals call it “n’dèrr’a la lanze”: boats, fishermen and raw seafood.' },
+      margherita: { name: 'Teatro Margherita', text: 'A theatre built on the water, now an exhibition space.' },
+      stazione: { name: 'Bari Centrale station', text: 'Trains to the airport and the rest of Puglia.' },
+      ferrarese: { name: 'Piazza del Ferrarese', text: 'The way into the old town, full of café tables.' },
+      sannicola: { name: 'Basilica of San Nicola', text: 'The patron saint of Bari, in a Romanesque church.' },
+      castello: { name: 'Swabian Castle', text: 'The castle on the edge of the old town.' },
+    },
+    dayTitle: 'One day, three lights',
+    day: {
+      breakfast: { title: 'Focaccia and coffee', text: 'At the kitchen table, with the window open.' },
+      oldtown: { title: 'The old town', text: 'San Nicola, the castle and the alleys, before it gets hot.' },
+      rest: { title: 'Controra', text: 'Closed shutters, a book and a cool floor.' },
+      swim: { title: 'A swim', text: 'At Pane e Pomodoro, when the sun is lower.' },
+      seafront: { title: 'The seafront', text: 'A walk under the street lamps, all the way to the Margherita.' },
+      dinner: { title: 'Dinner out', text: 'Panzerotti in the square, then home on foot.' },
+    },
+  },
+
+  info: {
+    title: 'Before you travel',
+    checkin: { title: 'Arrival', text: 'From {from} to {to}, with a code at the door.' },
+    checkout: { title: 'Departure', text: 'By {time}.' },
+    arrive: {
+      title: 'Getting here',
+      airport: 'From Bari airport: train to Bari Centrale, about 20 minutes.',
+      train: 'From Bari Centrale: about {n} minutes on foot.',
+    },
+  },
+
+  faq: {
+    title: 'Frequently asked questions',
+    items: {
+      real: { q: 'Can I really book?', a: 'No. Casa Mezzaluce is fictional and this website is a demo project. The form shows how a request would work, but does not send it.' },
+      airport: { q: 'How do I get here from the airport?', a: 'By train to Bari Centrale, then on foot or by taxi.' },
+      early: { q: 'Can I arrive before 15:00?', a: 'Yes, if the home is ready. Just say so in your message.' },
+      kids: { q: 'Is it suitable for children?', a: 'Yes: the twin bedroom has two single beds and the building has a lift.' },
+      shutters: { q: 'Why all these shutters?', a: 'In a Bari summer you need them: they keep the heat out and let the air in. Here they also set the colours of the website: try changing the time at the top of the page.' },
+    },
+  },
+
+  book: {
+    title: 'When are you coming?',
+    lead: 'Fill in the form to see the request it creates. This is a simulation: nothing is sent or saved.',
+    checkin: 'Arrival',
+    checkout: 'Departure',
+    guests: 'Guests',
+    guestsCount: '{n} guests',
+    guest: '1 guest',
+    less: 'One guest fewer',
+    more: 'One guest more',
+    name: 'Name (optional)',
+    message: 'Message (optional)',
+    messagePlaceholder: 'For example, your arrival time',
+    nights: '{n} nights',
+    night: '1 night',
+    submit: 'Simulate the request',
+    errorMissing: 'Choose an arrival and a departure date.',
+    errorPast: 'The arrival date is in the past.',
+    errorDates: 'Departure must be after arrival.',
+    errorGuests: 'The home sleeps four people at most.',
+    template: 'Hi! I would like to stay at {house} from {from} to {to} ({nights}, {guests}).',
+    templateName: 'My name is {name}.',
+    doneTitle: 'Simulated request',
+    doneText: 'On a real website the owner would receive this message. Here it stays in your browser.',
+    again: 'Change the request',
+  },
+
+  footer: {
+    demo: 'Casa Mezzaluce is fictional: its name, rooms and contact details do not belong to a real property. The images were created with artificial intelligence.',
+    area: 'Area',
+    district: 'Madonnella district, Bari',
+    contact: 'Fake contact',
+    project: 'The project',
+    by: 'Developed by {name}',
+    code: 'Code on GitHub',
+    top: 'Back to top',
+  },
+};

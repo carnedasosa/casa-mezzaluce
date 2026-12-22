@@ -1,0 +1,60 @@
+.footer {
+  padding-block: clamp(3rem, 6vw, 5rem) 2rem;
+  background: #0e2a23;
+  color: #f1f6f3;
+}
+
+.footer :focus-visible {
+  outline-color: #ffcb45;
+}
+
+.footer__name {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font: 800 clamp(2.25rem, 1rem + 6vw, 6rem) / 1 var(--font-display);
+  letter-spacing: -0.04em;
+}
+
+.footer__name .logo-mark {
+  width: 0.85em;
+  height: 0.85em;
+  color: #ffcb45;
+}
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: 1.6fr repeat(3, 1fr);
+  gap: 2rem clamp(1.5rem, 4vw, 4rem);
+  margin-block: 2.5rem;
+}
+
+.footer__grid > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.footer__title {
+  font: 700 1.125rem/1.4 var(--font-display);
+}
+
+.footer__top {
+  display: inline-block;
+  padding-block: 0.6rem;
+}
+
+@media (max-width: 960px) {
+  .footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer__demo {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

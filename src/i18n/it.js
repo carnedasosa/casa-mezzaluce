@@ -1,0 +1,238 @@
+export default {
+  meta: {
+    title: 'Casa Mezzaluce, casa vacanze inventata a Bari',
+    description: 'Sito dimostrativo per una casa vacanze inventata nel quartiere Madonnella, a Bari. La casa non esiste e non si può prenotare.',
+  },
+
+  demo: {
+    bar: 'Progetto dimostrativo: questa casa non esiste.',
+    code: 'Guarda il codice',
+  },
+
+  nav: {
+    skip: 'Vai al contenuto',
+    story: 'La casa',
+    sleep: 'Posti letto',
+    gallery: 'Foto',
+    around: 'Dintorni',
+    info: 'Info',
+    book: 'Prenota',
+    menu: 'Menu',
+    close: 'Chiudi',
+    lang: 'Lingua',
+  },
+
+  hero: {
+    title: 'La casa che cambia con la luce',
+    lead: 'Due camere al terzo piano nel quartiere Madonnella, a {n} minuti a piedi dal lungomare di Bari.',
+    ctaBook: 'Scegli le date',
+    ctaTour: 'Guarda le stanze',
+    chooser: 'Scegli l’ora',
+    alt: {
+      morning: 'Il soggiorno al mattino, con le persiane verdi socchiuse e il sole sul divano',
+      afternoon: 'Lo stesso soggiorno nel primo pomeriggio: persiane chiuse e strisce di sole sul pavimento',
+      evening: 'Lo stesso soggiorno di sera, con le persiane aperte e la lampada accesa',
+    },
+  },
+
+  moments: {
+    morning: { name: 'Mattina', time: '9:00', text: 'Persiane socchiuse, il primo sole arriva sul divano.' },
+    afternoon: { name: 'Controra', time: '14:30', text: 'Fuori è troppo caldo. Si chiudono le persiane e si riposa.' },
+    evening: { name: 'Sera', time: '21:00', text: 'Si riapre tutto e si accende la lampada.' },
+  },
+
+  intro: {
+    title: 'A Bari il primo pomeriggio si chiama controra.',
+    body: 'È l’ora in cui le strade si svuotano e le persiane si chiudono. Casa Mezzaluce è pensata intorno a quell’ora: muri bianchi, cementine fresche sotto i piedi e una luce a righe che si sposta da una stanza all’altra.',
+    facts: { guests: 'ospiti', bedrooms: 'camere', sqm: 'm²', floor: 'piano, con ascensore' },
+    alt: 'Strisce di sole sulle cementine, accanto alla poltrona senape',
+  },
+
+  story: { title: 'Una stanza alla volta' },
+
+  rooms: {
+    living: {
+      name: 'Soggiorno',
+      text: 'La portafinestra dà sul balcone e regola la luce di tutta la stanza. Divano di lino, poltrona senape e un tavolino con i limoni.',
+    },
+    kitchen: {
+      name: 'Cucina',
+      text: 'Mobili verdi come le persiane, piano in marmo e un tavolo di rovere per quattro. C’è tutto per una colazione lenta o una cena vera.',
+    },
+    bedroom: {
+      name: 'Camera grande',
+      text: 'Letto matrimoniale con testiera in rovere e biancheria di lino. Le persiane si regolano dal letto, quasi senza alzarsi.',
+    },
+    twin: {
+      name: 'Camera doppia',
+      text: 'Due letti singoli e una scrivania sotto la finestra. Va bene per i figli, per due amici o per chi deve finire un lavoro.',
+    },
+    bath: {
+      name: 'Bagno',
+      text: 'Piastrelle verde salvia, doccia a filo pavimento e una finestra vera, con il suo scuro verde.',
+    },
+  },
+
+  facts: {
+    balcony: 'Balcone',
+    tiles: 'Cementine',
+    ac: 'Aria condizionata',
+    induction: 'Piano a induzione',
+    oven: 'Forno',
+    table: 'Tavolo per quattro',
+    double: 'Letto matrimoniale',
+    shutters: 'Persiane regolabili',
+    singles: 'Due letti singoli',
+    desk: 'Scrivania',
+    shower: 'Doccia a filo pavimento',
+    dryer: 'Asciugacapelli',
+    window: 'Finestra',
+  },
+
+  sleep: {
+    title: 'Chi dorme dove',
+    lead: 'Quattro posti in due camere. Scegli una camera per vederla sulla pianta.',
+    guests: '{n} ospiti',
+    guest: '{n} ospite',
+    plan: 'Pianta della casa',
+    zones: { bedroom: 'Camera grande', twin: 'Camera doppia', living: 'Soggiorno', kitchen: 'Cucina', bath: 'Bagno', hall: 'Corridoio', balcony: 'Balcone' },
+    beds: { double: 'Un letto matrimoniale', twin: 'Due letti singoli' },
+    note: 'Pianta inventata, non in scala.',
+  },
+
+  amenities: {
+    title: 'In casa trovi',
+    groups: { comfort: 'Per stare bene', kitchen: 'In cucina', sleep: 'Letto e bagno', building: 'Nel palazzo' },
+    items: {
+      wifi: 'Wi-Fi',
+      ac: 'Aria condizionata',
+      workspace: 'Scrivania',
+      shutters: 'Persiane alle finestre',
+      induction: 'Piano a induzione',
+      oven: 'Forno',
+      fridge: 'Frigorifero',
+      washer: 'Lavatrice',
+      linen: 'Lenzuola di lino',
+      towels: 'Asciugamani',
+      courtesy: 'Sapone e shampoo',
+      dryer: 'Asciugacapelli',
+      lift: 'Ascensore',
+      selfcheckin: 'Ingresso con codice',
+      bikes: 'Posto per le bici in cortile',
+    },
+  },
+
+  gallery: {
+    title: 'Guardati intorno',
+    note: 'Immagini create con l’intelligenza artificiale.',
+    filter: 'Filtra le foto',
+    filters: { all: 'Tutte', living: 'Soggiorno', kitchen: 'Cucina', bedroom: 'Camere', bath: 'Bagno', details: 'Dettagli' },
+    open: 'Ingrandisci',
+    close: 'Chiudi',
+    prev: 'Foto precedente',
+    next: 'Foto successiva',
+    photos: {
+      'living-afternoon': 'Il soggiorno durante la controra',
+      'living-evening': 'Il soggiorno di sera',
+      balcony: 'Il balcone al mattino',
+      breakfast: 'Focaccia e caffè in cucina',
+      linen: 'Lino e lavanda sul letto grande',
+      bath: 'Il bagno verde salvia',
+      bedroom: 'La camera grande',
+      twin: 'La camera doppia',
+      hall: 'L’ingresso',
+      kitchen: 'La cucina',
+      floor: 'Il sole sulle cementine',
+    },
+  },
+
+  around: {
+    title: 'Il mare da una parte, il centro dall’altra',
+    lead: 'Madonnella è un quartiere vero, tra il teatro Petruzzelli e la spiaggia cittadina. Il cerchio sulla mappa indica la zona: un indirizzo non c’è, perché la casa è inventata.',
+    minutes: '{n} min',
+    walk: 'Minuti a piedi stimati dal centro della zona.',
+    zone: 'Zona indicativa',
+    mapLabel: 'Mappa dei dintorni',
+    mapError: 'La mappa non si è caricata. I tempi a piedi nell’elenco restano validi.',
+    places: {
+      pinacoteca: { name: 'Pinacoteca Corrado Giaquinto', text: 'Pittura pugliese in un palazzo sul lungomare.' },
+      panepomodoro: { name: 'Pane e Pomodoro', text: 'La spiaggia della città.' },
+      petruzzelli: { name: 'Teatro Petruzzelli', text: 'Il grande teatro rosso, riaperto nel 2009.' },
+      lanze: { name: 'Molo San Nicola', text: 'Per i baresi è “n’dèrr’a la lanze”: barche, pescatori e pesce crudo.' },
+      margherita: { name: 'Teatro Margherita', text: 'Un teatro costruito sull’acqua, oggi spazio per mostre.' },
+      stazione: { name: 'Stazione Bari Centrale', text: 'Treni per l’aeroporto e per il resto della Puglia.' },
+      ferrarese: { name: 'Piazza del Ferrarese', text: 'L’ingresso alla città vecchia, piena di tavolini.' },
+      sannicola: { name: 'Basilica di San Nicola', text: 'Il santo di Bari, in una chiesa romanica.' },
+      castello: { name: 'Castello Svevo', text: 'Il castello ai margini della città vecchia.' },
+    },
+    dayTitle: 'Una giornata, tre luci',
+    day: {
+      breakfast: { title: 'Focaccia e caffè', text: 'Al tavolo della cucina, con la finestra aperta.' },
+      oldtown: { title: 'Bari Vecchia', text: 'San Nicola, il castello e i vicoli, prima che faccia caldo.' },
+      rest: { title: 'Controra', text: 'Persiane chiuse, un libro e il pavimento fresco.' },
+      swim: { title: 'Un bagno', text: 'A Pane e Pomodoro il sole è già più basso.' },
+      seafront: { title: 'Lungomare', text: 'La passeggiata sotto i lampioni, fino al Margherita.' },
+      dinner: { title: 'Cena fuori', text: 'Panzerotti in piazza, poi si torna a piedi.' },
+    },
+  },
+
+  info: {
+    title: 'Prima di partire',
+    checkin: { title: 'Arrivo', text: 'Dalle {from} alle {to}, con un codice sulla porta.' },
+    checkout: { title: 'Partenza', text: 'Entro le {time}.' },
+    arrive: {
+      title: 'Come arrivare',
+      airport: 'Dall’aeroporto di Bari: treno fino a Bari Centrale, circa 20 minuti.',
+      train: 'Da Bari Centrale: circa {n} minuti a piedi.',
+    },
+  },
+
+  faq: {
+    title: 'Domande frequenti',
+    items: {
+      real: { q: 'Posso prenotare davvero?', a: 'No. Casa Mezzaluce è inventata e il sito è un progetto dimostrativo. Il modulo mostra come funzionerebbe una richiesta, ma non la invia.' },
+      airport: { q: 'Come si arriva dall’aeroporto?', a: 'In treno fino a Bari Centrale, poi a piedi o in taxi.' },
+      early: { q: 'Si può arrivare prima delle 15:00?', a: 'Se la casa è pronta sì. Basta scriverlo nel messaggio.' },
+      kids: { q: 'Va bene per chi viaggia con bambini?', a: 'Sì: la camera doppia ha due letti singoli e il palazzo ha l’ascensore.' },
+      shutters: { q: 'Perché tutte queste persiane?', a: 'A Bari d’estate servono: tengono fuori il caldo e lasciano passare l’aria. Qui decidono anche i colori del sito: prova a cambiare ora in cima alla pagina.' },
+    },
+  },
+
+  book: {
+    title: 'Quando arrivi?',
+    lead: 'Compila il modulo e guarda la richiesta che ne esce. È una simulazione: non viene inviato né salvato nulla.',
+    checkin: 'Arrivo',
+    checkout: 'Partenza',
+    guests: 'Ospiti',
+    guestsCount: '{n} ospiti',
+    guest: '1 ospite',
+    less: 'Un ospite in meno',
+    more: 'Un ospite in più',
+    name: 'Nome (facoltativo)',
+    message: 'Messaggio (facoltativo)',
+    messagePlaceholder: 'Per esempio, a che ora arrivi',
+    nights: '{n} notti',
+    night: '1 notte',
+    submit: 'Simula la richiesta',
+    errorMissing: 'Scegli la data di arrivo e quella di partenza.',
+    errorPast: 'La data di arrivo è già passata.',
+    errorDates: 'La partenza deve essere dopo l’arrivo.',
+    errorGuests: 'La casa ospita al massimo quattro persone.',
+    template: 'Ciao! Vorrei soggiornare a {house} dal {from} al {to} ({nights}, {guests}).',
+    templateName: 'Mi chiamo {name}.',
+    doneTitle: 'Richiesta simulata',
+    doneText: 'In un sito vero il proprietario riceverebbe questo messaggio. Qui si ferma nel tuo browser.',
+    again: 'Cambia la richiesta',
+  },
+
+  footer: {
+    demo: 'Casa Mezzaluce è inventata: nome, stanze e contatti non corrispondono a una struttura vera. Le immagini sono create con l’intelligenza artificiale.',
+    area: 'Zona',
+    district: 'Quartiere Madonnella, Bari',
+    contact: 'Contatto finto',
+    project: 'Il progetto',
+    by: 'Sviluppato da {name}',
+    code: 'Codice su GitHub',
+    top: 'Torna su',
+  },
+};

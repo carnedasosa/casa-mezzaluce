@@ -1,0 +1,128 @@
+.book {
+  padding-top: 0;
+}
+
+.book__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+}
+
+.book__photo {
+  margin-top: 2.5rem;
+}
+
+.book__photo img {
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+  object-position: 50% 70%;
+}
+
+.book__card {
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  background: var(--surface);
+  transition: background-color 0.9s;
+}
+
+.book__card form {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.book__dates {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1.25rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.field > span {
+  font-weight: 600;
+}
+
+.field input,
+.field textarea,
+.stepper {
+  width: 100%;
+  min-height: 50px;
+  padding: 0.6rem 0.85rem;
+  border: 2px solid var(--soft);
+  border-radius: 4px;
+  background: var(--bg);
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field ::placeholder {
+  color: var(--soft);
+  opacity: 1;
+}
+
+.field input[aria-invalid='true'] {
+  border-color: var(--error);
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0;
+}
+
+.stepper button {
+  width: 48px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+}
+
+.stepper button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.book__summary {
+  font: 700 1.5rem/1.2 var(--font-display);
+}
+
+.book__summary.is-error {
+  font: 600 var(--fs-md) / 1.4 var(--font-body);
+  color: var(--error);
+}
+
+.book__done h3 {
+  font: 700 var(--fs-h3) / 1.15 var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.book__done p {
+  margin-top: 0.75rem;
+  color: var(--soft);
+}
+
+.book__done blockquote {
+  margin-block: 1.5rem;
+  padding: 1.25rem;
+  background: var(--bg);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  .book__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .book__photo {
+    display: none;
+  }
+}

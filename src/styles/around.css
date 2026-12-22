@@ -1,0 +1,167 @@
+.around {
+  background: var(--surface);
+  transition: background-color 0.9s;
+}
+
+.around .display {
+  max-width: 20ch;
+}
+
+.around__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  margin-top: 3rem;
+}
+
+.places li:last-child .place {
+  border-bottom: 2px solid var(--line);
+}
+
+.place {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: baseline;
+  padding: 0.75rem 0.5rem;
+  border-top: 2px solid var(--line);
+  text-align: left;
+  transition: background-color 0.25s;
+}
+
+.place:hover {
+  background: var(--bg);
+}
+
+.place[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.place__name {
+  display: block;
+  font-weight: 600;
+}
+
+.place__text {
+  display: block;
+  font-size: var(--fs-sm);
+  color: var(--soft);
+}
+
+.place[aria-pressed='true'] .place__text {
+  color: inherit;
+}
+
+.place__time {
+  font: 700 1.25rem/1 var(--font-display);
+  white-space: nowrap;
+}
+
+.around__note {
+  margin-top: 0.75rem;
+  font-size: var(--fs-sm);
+  color: var(--soft);
+}
+
+.map {
+  min-height: 420px;
+  isolation: isolate;
+  background: var(--bg);
+}
+
+.map .leaflet-tile-pane {
+  filter: saturate(0.55);
+}
+
+[data-moment='evening'] .map .leaflet-tile-pane {
+  filter: saturate(0.5) brightness(0.72);
+}
+
+.map.leaflet-container {
+  font-family: var(--font-body);
+}
+
+.map-zone {
+  fill: #ffcb45;
+  fill-opacity: 0.5;
+  stroke: #17604e;
+  stroke-width: 3;
+}
+
+.leaflet-tooltip.map-zone-label {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: #11312a;
+  font-size: 14px;
+  font-weight: 700;
+  text-shadow:
+    0 0 4px #fff,
+    0 0 4px #fff;
+}
+
+.leaflet-marker-icon.map-pin {
+  display: grid;
+  place-items: center;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #17604e;
+  color: #fff;
+  font: 700 14px var(--font-body);
+}
+
+/* Una giornata: ogni parte porta già i colori della sua ora. */
+.day__title {
+  margin: var(--section) 0 1.75rem;
+  font: 700 var(--fs-h3) / 1.15 var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.day {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.day__part {
+  padding: clamp(1.5rem, 2.5vw, 2.5rem);
+  background: var(--bg);
+  color: var(--text);
+}
+
+.day__moment {
+  margin-bottom: 1.5rem;
+  font: 700 clamp(1.75rem, 1.3rem + 1.5vw, 2.75rem) / 1 var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+.day__step + .day__step {
+  margin-top: 1.25rem;
+}
+
+.day__step dt {
+  font-weight: 600;
+}
+
+.day__step time {
+  margin-right: 0.35em;
+  font-variant-numeric: tabular-nums;
+}
+
+.day__step dd {
+  color: var(--soft);
+}
+
+@media (max-width: 900px) {
+  .around__grid,
+  .day {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .map {
+    order: -1;
+    min-height: 340px;
+  }
+}

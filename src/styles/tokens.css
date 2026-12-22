@@ -1,0 +1,64 @@
+/*
+ * I colori vengono dalla casa: verde delle persiane, senape della poltrona,
+ * blu della sera. Ogni ora ha la sua tavolozza; le sezioni usano solo i ruoli
+ * (--bg, --text, --accent…), quindi cambiano insieme quando cambia l'ora.
+ */
+:root,
+[data-moment='morning'] {
+  --bg: #f1f6f3;
+  --surface: #ffffff;
+  --text: #11312a;
+  --soft: #47615a;
+  --line: rgb(17 49 42 / 0.2);
+  --accent: #17604e;
+  --on-accent: #ffffff;
+  --highlight: #ffcb45;
+  color-scheme: light;
+}
+
+[data-moment='afternoon'] {
+  --bg: #ffd05c;
+  --surface: #ffe6a6;
+  --text: #11312a;
+  --soft: #3c4a2a;
+  --line: rgb(17 49 42 / 0.28);
+  --accent: #124c3e;
+  --on-accent: #ffffff;
+  --highlight: #ffffff;
+  color-scheme: light;
+}
+
+[data-moment='evening'] {
+  --bg: #111c36;
+  --surface: #1b2a4d;
+  --text: #f0f4fc;
+  --soft: #b4c0da;
+  --line: rgb(240 244 252 / 0.24);
+  --accent: #ffcb45;
+  --on-accent: #111c36;
+  --highlight: #ffcb45;
+  color-scheme: dark;
+}
+
+:root {
+  --error: #a3211b;
+  --shutter: #17604e;
+  --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --font-body: 'Instrument Sans Variable', system-ui, sans-serif;
+
+  --fs-sm: 0.9375rem;
+  --fs-md: 1.0625rem;
+  --fs-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --fs-h3: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+  --fs-display: clamp(2.25rem, 1.6rem + 2.7vw, 4.25rem);
+  --fs-hero: clamp(2.5rem, 1.5rem + 3.7vw, 5.25rem);
+
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --section: clamp(4.5rem, 3rem + 6vw, 8.5rem);
+  --header-h: 68px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-moment='evening'] {
+  --error: #ffb4a8;
+}
