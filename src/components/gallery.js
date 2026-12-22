@@ -9,14 +9,20 @@ export default {
   render: () => html`
     <section class="gallery section" id="gallery">
       <div class="container">
-        <div class="gallery__head">
-          <h2 class="display" data-reveal>${t('gallery.title')}</h2>
-          <div class="filters" role="group" aria-label="${t('gallery.filter')}">
+        <header class="section-head gallery__head">
+          <div>
+            <p class="eyebrow" data-reveal>${t('gallery.eyebrow')}</p>
+            <h2 class="display" data-reveal data-reveal-delay="80">${t('gallery.title')}</h2>
+          </div>
+          <div class="filters" role="group" aria-label="${t('gallery.filter')}" data-reveal data-reveal-delay="160">
             ${galleryCategories.map(
-              (cat) => html`<button class="filters__btn" type="button" data-filter="${cat}" aria-pressed="${cat === 'all'}">${t(`gallery.filters.${cat}`)}</button>`,
+              (cat) => html`
+                <button class="filters__btn" type="button" data-filter="${cat}" aria-pressed="${cat === 'all'}">
+                  ${t(`gallery.filters.${cat}`)}
+                </button>`,
             )}
           </div>
-        </div>
+        </header>
 
         <ul class="gallery__grid">
           ${gallery.map(

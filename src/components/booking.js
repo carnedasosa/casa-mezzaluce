@@ -3,7 +3,7 @@ import { t } from '../core/i18n.js';
 import { site } from '../config/site.js';
 import { composeMessage, guestsLabel, nightsLabel, validateRequest } from '../services/booking.js';
 import { addDays, nightsBetween, toInputDate } from '../utils/dates.js';
-import { icon } from './icons.js';
+import { icon, logoMark } from './icons.js';
 
 const today = () => toInputDate(new Date());
 
@@ -13,39 +13,47 @@ let draft = null;
 export default {
   render: () => html`
     <section class="book section" id="book">
+      <div class="book__bg" aria-hidden="true">${picture('bedroom')}</div>
       <div class="container book__grid">
-        <div class="book__intro">
-          <h2 class="display" data-reveal>${t('book.title')}</h2>
-          <p class="lead" data-reveal>${t('book.lead')}</p>
-          <div class="book__photo" data-reveal>${picture('balcony', { alt: t('gallery.photos.balcony'), sizes: '(max-width: 900px) 1px, 40vw' })}</div>
-        </div>
+        <header class="book__intro">
+          <p class="eyebrow" data-reveal>${t('book.eyebrow')}</p>
+          <h2 class="display" data-reveal data-reveal-delay="80">${t('book.title')}</h2>
+          <p class="lead" data-reveal data-reveal-delay="160">${t('book.lead')}</p>
+        </header>
 
-        <div class="book__card">
-          <form data-booking novalidate>
-            <div class="book__dates">
-              <label class="field"><span>${t('book.checkin')}</span><input type="date" name="checkin" required aria-describedby="book-summary" /></label>
-              <label class="field"><span>${t('book.checkout')}</span><input type="date" name="checkout" required aria-describedby="book-summary" /></label>
+        <div data-reveal data-reveal-delay="120">
+          <form class="book-form" data-booking novalidate>
+            <div class="book-form__crown" aria-hidden="true">
+              ${logoMark({ size: 40 })}
+              <p>${t('book.pickDates')}</p>
+            </div>
+            <div class="book-form__dates">
+              <label class="field"><span class="field__label">${t('book.checkin')}</span><input type="date" name="checkin" required aria-describedby="book-summary" /></label>
+              <label class="field"><span class="field__label">${t('book.checkout')}</span><input type="date" name="checkout" required aria-describedby="book-summary" /></label>
             </div>
             <div class="field" role="group" aria-labelledby="guests-label">
-              <span id="guests-label">${t('book.guests')}</span>
+              <span class="field__label" id="guests-label">${t('book.guests')}</span>
               <div class="stepper">
-                <button type="button" data-guests="-1" aria-label="${t('book.less')}">${icon('minus', { size: 20 })}</button>
-                <output name="guestsOut"></output>
-                <button type="button" data-guests="1" aria-label="${t('book.more')}">${icon('plus', { size: 20 })}</button>
+                <button class="stepper__btn" type="button" data-guests="-1" aria-label="${t('book.less')}">${icon('minus', { size: 18 })}</button>
+                <output class="stepper__value" name="guestsOut"></output>
+                <button class="stepper__btn" type="button" data-guests="1" aria-label="${t('book.more')}">${icon('plus', { size: 18 })}</button>
               </div>
               <input type="hidden" name="guests" />
             </div>
-            <label class="field"><span>${t('book.name')}</span><input type="text" name="name" autocomplete="off" maxlength="80" /></label>
-            <label class="field"><span>${t('book.message')}</span><textarea name="message" rows="3" maxlength="500" placeholder="${t('book.messagePlaceholder')}"></textarea></label>
-            <p class="book__summary" id="book-summary" data-summary aria-live="polite"></p>
-            <button class="btn btn--solid btn--block" type="submit">${t('book.submit')}</button>
+            <label class="field"><span class="field__label">${t('book.name')}</span><input type="text" name="name" autocomplete="off" maxlength="80" /></label>
+            <label class="field"><span class="field__label">${t('book.message')}</span><textarea name="message" rows="3" maxlength="500" placeholder="${t('book.messagePlaceholder')}"></textarea></label>
+            <p class="book-form__summary" id="book-summary" data-summary aria-live="polite"></p>
+            <button class="btn btn--solid btn--block" type="submit">${t('book.submit')} ${icon('arrow', { size: 18 })}</button>
           </form>
 
-          <div class="book__done" data-done tabindex="-1" hidden>
-            <h3>${t('book.doneTitle')}</h3>
+          <div class="book-form book-form__done" data-done tabindex="-1" hidden>
+            <div class="book-form__crown">
+              ${logoMark({ size: 40 })}
+              <p>${t('book.doneTitle')}</p>
+            </div>
             <p>${t('book.doneText')}</p>
             <blockquote data-message></blockquote>
-            <button class="btn btn--line" type="button" data-again>${t('book.again')}</button>
+            <button class="btn btn--ghost" type="button" data-again>${t('book.again')}</button>
           </div>
         </div>
       </div>

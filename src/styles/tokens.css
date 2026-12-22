@@ -1,64 +1,52 @@
-/*
- * I colori vengono dalla casa: verde delle persiane, senape della poltrona,
- * blu della sera. Ogni ora ha la sua tavolozza; le sezioni usano solo i ruoli
- * (--bg, --text, --accent…), quindi cambiano insieme quando cambia l'ora.
- */
-:root,
-[data-moment='morning'] {
-  --bg: #f1f6f3;
-  --surface: #ffffff;
-  --text: #11312a;
-  --soft: #47615a;
-  --line: rgb(17 49 42 / 0.2);
-  --accent: #17604e;
-  --on-accent: #ffffff;
-  --highlight: #ffcb45;
-  color-scheme: light;
-}
-
-[data-moment='afternoon'] {
-  --bg: #ffd05c;
-  --surface: #ffe6a6;
-  --text: #11312a;
-  --soft: #3c4a2a;
-  --line: rgb(17 49 42 / 0.28);
-  --accent: #124c3e;
-  --on-accent: #ffffff;
-  --highlight: #ffffff;
-  color-scheme: light;
-}
-
-[data-moment='evening'] {
-  --bg: #111c36;
-  --surface: #1b2a4d;
-  --text: #f0f4fc;
-  --soft: #b4c0da;
-  --line: rgb(240 244 252 / 0.24);
-  --accent: #ffcb45;
-  --on-accent: #111c36;
-  --highlight: #ffcb45;
-  color-scheme: dark;
-}
-
+/* Design token: calce, terracotta, salvia, rovere e grafite. */
 :root {
-  --error: #a3211b;
-  --shutter: #17604e;
-  --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
-  --font-body: 'Instrument Sans Variable', system-ui, sans-serif;
+  /* Colori */
+  --calce: #f5efe6;
+  --calce-2: #ece3d5;
+  --sabbia: #d8c6ad;
+  --terracotta: #b4573e;
+  --mattone: #8f3b2a;
+  --salvia: #7f8e74;
+  --salvia-scura: #4c5946;
+  --rovere: #c29a6b;
+  --grafite: #2a2421;
+  --grafite-2: #3a322e;
 
-  --fs-sm: 0.9375rem;
-  --fs-md: 1.0625rem;
-  --fs-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
-  --fs-h3: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
-  --fs-display: clamp(2.25rem, 1.6rem + 2.7vw, 4.25rem);
-  --fs-hero: clamp(2.5rem, 1.5rem + 3.7vw, 5.25rem);
+  --bg: var(--calce);
+  --bg-tint: var(--calce-2);
+  --text: var(--grafite);
+  --text-soft: #62574f;
+  --line: rgb(42 36 33 / 0.14);
+  --accent: var(--mattone);
+  --accent-hover: var(--terracotta);
+  --on-dark: #f3ebdf;
+  --on-dark-soft: rgb(243 235 223 / 0.68);
+  --line-dark: rgb(243 235 223 / 0.16);
 
-  --gutter: clamp(1.25rem, 4vw, 4rem);
-  --section: clamp(4.5rem, 3rem + 6vw, 8.5rem);
-  --header-h: 68px;
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-}
+  /* Tipografia */
+  --font-display: 'Cormorant Garamond Variable', 'Times New Roman', serif;
+  --font-body: 'Manrope Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-[data-moment='evening'] {
-  --error: #ffb4a8;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  --fs-display: clamp(2.4rem, 1.6rem + 3.2vw, 4.6rem);
+  --fs-hero: clamp(3rem, 1.6rem + 5vw, 6.4rem);
+
+  /* Spazi e forme */
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 3rem);
+  --section: clamp(5rem, 3rem + 8vw, 10rem);
+  --container: 1280px;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --header-h: 76px;
+
+  /* Movimento */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur: 0.9s;
+
+  --shadow: 0 30px 60px -30px rgb(42 36 33 / 0.35);
 }

@@ -1,5 +1,4 @@
 import { t, getLang, onLangChange } from './core/i18n.js';
-import { getMoment, onMomentChange } from './core/daylight.js';
 import { observeReveals } from './core/motion.js';
 import { $ } from './core/dom.js';
 
@@ -31,13 +30,6 @@ function updateDocumentMeta() {
   $('.skip-link').textContent = t('nav.skip');
 }
 
-/** I colori della pagina seguono l'ora scelta. */
-function applyMoment(moment) {
-  document.documentElement.dataset.moment = moment;
-  const background = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
-  $('meta[name="theme-color"]')?.setAttribute('content', background);
-}
-
 function render(root) {
   cleanups.forEach((fn) => fn?.());
   root.innerHTML = `${header.render()}<main id="main" tabindex="-1">${pageSections.map((s) => s.render()).join('')}</main>${footer.render()}`;
@@ -48,8 +40,6 @@ function render(root) {
 }
 
 export function createApp(root) {
-  applyMoment(getMoment());
-  onMomentChange(applyMoment);
   render(root);
 
   onLangChange((lang) => {

@@ -13,7 +13,9 @@ async function createMap(container, list) {
   const [{ default: L }] = await Promise.all([import('leaflet'), import('leaflet/dist/leaflet.css')]);
   const center = [site.zone.lat, site.zone.lng];
 
-  const map = L.map(container, { scrollWheelZoom: false }).setView(center, 15);
+  const map = L.map(container, { scrollWheelZoom: false, zoomControl: false }).setView(center, 15);
+  // In alto a sinistra i pulsanti finirebbero sotto la curva dell'arco.
+  L.control.zoom({ position: 'bottomleft' }).addTo(map);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
@@ -50,50 +52,49 @@ async function createMap(container, list) {
 
 export default {
   render: () => html`
-    <section class="around section" id="around">
+    <section class="around section section--dark" id="around">
       <div class="container">
-        <h2 class="display" data-reveal>${t('around.title')}</h2>
-        <p class="lead" data-reveal>${t('around.lead')}</p>
+        <header class="section-head">
+          <p class="eyebrow" data-reveal>${t('around.eyebrow')}</p>
+          <h2 class="display" data-reveal data-reveal-delay="80">${t('around.title')}</h2>
+          <p class="lead" data-reveal data-reveal-delay="160">${t('around.lead')}</p>
+        </header>
 
         <div class="around__grid">
-          <div>
-            <ol class="places">
-              ${placesByDistance().map(
-                (place, i) => html`
-                  <li>
-                    <button class="place" type="button" data-place="${place.id}" aria-pressed="false">
-                      <span class="place__num">${i + 1}</span>
-                      <span>
-                        <span class="place__name">${t(`around.places.${place.id}.name`)}</span>
-                        <span class="place__text">${t(`around.places.${place.id}.text`)}</span>
-                      </span>
-                      <span class="place__time">${t('around.minutes', { n: place.minutes })}</span>
-                    </button>
-                  </li>`,
-              )}
-            </ol>
-            <p class="around__note">${t('around.walk')}</p>
-          </div>
-          <div class="map" data-map role="region" aria-label="${t('around.mapLabel')}"></div>
+          <div data-reveal><ol class="places">
+            ${placesByDistance().map(
+              (place, i) => html`
+                <li>
+                  <button class="place" type="button" data-place="${place.id}" aria-pressed="false">
+                    <span class="place__num">${i + 1}</span>
+                    <span class="place__body">
+                      <span class="place__name">${t(`around.places.${place.id}.name`)}</span>
+                      <span class="place__text">${t(`around.places.${place.id}.text`)}</span>
+                    </span>
+                    <span class="place__time">
+                      <strong>${t('around.minutes', { n: place.minutes })}</strong>
+                      <small>${t(`around.kinds.${place.kind}`)}</small>
+                    </span>
+                  </button>
+                </li>`,
+            )}
+          </ol>
+            <p class="around__note">${t('around.walk')}</p></div>
+          <div class="map arch-soft" data-map role="region" aria-label="${t('around.mapLabel')}" data-reveal data-reveal-delay="120"></div>
         </div>
 
-        <h3 class="day__title" data-reveal>${t('around.dayTitle')}</h3>
         <div class="day">
-          ${dayPlan.map(
-            ({ moment, steps }) => html`
-              <div class="day__part" data-moment="${moment}">
-                <h4 class="day__moment">${t(`moments.${moment}.name`)}</h4>
-                <dl>
-                  ${steps.map(
-                    (step) => html`
-                      <div class="day__step">
-                        <dt><time>${step.time}</time> ${t(`around.day.${step.id}.title`)}</dt>
-                        <dd>${t(`around.day.${step.id}.text`)}</dd>
-                      </div>`,
-                  )}
-                </dl>
-              </div>`,
-          )}
+          <h3 class="day__title" data-reveal>${t('around.dayTitle')}</h3>
+          <ol class="day__line">
+            ${dayPlan.map(
+              (step, i) => html`
+                <li class="day__step" data-reveal data-reveal-delay="${i * 70}">
+                  <time class="day__time">${step.time}</time>
+                  <p class="day__name">${t(`around.day.${step.id}.title`)}</p>
+                  <p class="day__text">${t(`around.day.${step.id}.text`)}</p>
+                </li>`,
+            )}
+          </ol>
         </div>
       </div>
     </section>
@@ -123,7 +124,10 @@ export default {
 
     buttons.forEach((btn) =>
       btn.addEventListener('click', () => {
-        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        buttons.forEach((b) => {
+          b.classList.toggle('is-active', b === btn);
+          b.setAttribute('aria-pressed', String(b === btn));
+        });
         map?.focus(btn.dataset.place);
       }),
     );

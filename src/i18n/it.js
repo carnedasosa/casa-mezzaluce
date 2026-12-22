@@ -22,53 +22,53 @@ export default {
     lang: 'Lingua',
   },
 
-  hero: {
-    title: 'La casa che cambia con la luce',
-    lead: 'Due camere al terzo piano nel quartiere Madonnella, a {n} minuti a piedi dal lungomare di Bari.',
-    ctaBook: 'Scegli le date',
-    ctaTour: 'Guarda le stanze',
-    chooser: 'Scegli l’ora',
-    alt: {
-      morning: 'Il soggiorno al mattino, con le persiane verdi socchiuse e il sole sul divano',
-      afternoon: 'Lo stesso soggiorno nel primo pomeriggio: persiane chiuse e strisce di sole sul pavimento',
-      evening: 'Lo stesso soggiorno di sera, con le persiane aperte e la lampada accesa',
-    },
-  },
+  motto: 'Qui il sole entra una riga alla volta',
 
-  moments: {
-    morning: { name: 'Mattina', time: '9:00', text: 'Persiane socchiuse, il primo sole arriva sul divano.' },
-    afternoon: { name: 'Controra', time: '14:30', text: 'Fuori è troppo caldo. Si chiudono le persiane e si riposa.' },
-    evening: { name: 'Sera', time: '21:00', text: 'Si riapre tutto e si accende la lampada.' },
+  hero: {
+    kicker: 'Casa vacanze · Bari',
+    titleTop: 'Ombra & luce',
+    titleBottom: 'a passi dal lungomare',
+    lead: 'Due camere al terzo piano nel quartiere Madonnella, tra persiane verdi, cementine e un balcone che guarda verso il mare.',
+    ctaBook: 'Scegli le date',
+    ctaTour: 'Entra in casa',
+    scroll: 'Scorri',
+    stats: { guests: 'ospiti', sqm: 'm² di spazio', walk: 'min dal lungomare' },
+    alt: 'Il soggiorno al mattino, con le persiane verdi socchiuse e il sole sul divano',
   },
 
   intro: {
+    eyebrow: 'Benvenuti',
     title: 'A Bari il primo pomeriggio si chiama controra.',
     body: 'È l’ora in cui le strade si svuotano e le persiane si chiudono. Casa Mezzaluce è pensata intorno a quell’ora: muri bianchi, cementine fresche sotto i piedi e una luce a righe che si sposta da una stanza all’altra.',
-    facts: { guests: 'ospiti', bedrooms: 'camere', sqm: 'm²', floor: 'piano, con ascensore' },
-    alt: 'Strisce di sole sulle cementine, accanto alla poltrona senape',
+    signature: 'Buona controra.',
   },
 
-  story: { title: 'Una stanza alla volta' },
+  story: { eyebrow: 'La casa', title: 'Una stanza alla volta' },
 
   rooms: {
     living: {
       name: 'Soggiorno',
+      title: 'Una portafinestra sul balcone',
       text: 'La portafinestra dà sul balcone e regola la luce di tutta la stanza. Divano di lino, poltrona senape e un tavolino con i limoni.',
     },
     kitchen: {
       name: 'Cucina',
+      title: 'Verde come le persiane',
       text: 'Mobili verdi come le persiane, piano in marmo e un tavolo di rovere per quattro. C’è tutto per una colazione lenta o una cena vera.',
     },
     bedroom: {
       name: 'Camera grande',
+      title: 'Rovere e lino',
       text: 'Letto matrimoniale con testiera in rovere e biancheria di lino. Le persiane si regolano dal letto, quasi senza alzarsi.',
     },
     twin: {
       name: 'Camera doppia',
+      title: 'Due letti e una scrivania',
       text: 'Due letti singoli e una scrivania sotto la finestra. Va bene per i figli, per due amici o per chi deve finire un lavoro.',
     },
     bath: {
       name: 'Bagno',
+      title: 'Salvia e luce naturale',
       text: 'Piastrelle verde salvia, doccia a filo pavimento e una finestra vera, con il suo scuro verde.',
     },
   },
@@ -90,17 +90,19 @@ export default {
   },
 
   sleep: {
+    eyebrow: 'Posti letto',
     title: 'Chi dorme dove',
     lead: 'Quattro posti in due camere. Scegli una camera per vederla sulla pianta.',
     guests: '{n} ospiti',
     guest: '{n} ospite',
-    plan: 'Pianta della casa',
-    zones: { bedroom: 'Camera grande', twin: 'Camera doppia', living: 'Soggiorno', kitchen: 'Cucina', bath: 'Bagno', hall: 'Corridoio', balcony: 'Balcone' },
+    total: 'Capienza totale',
+    zones: { bedroom: 'Camera grande', twin: 'Camera doppia', living: 'Soggiorno', kitchen: 'Cucina', bath: 'Bagno', entrance: 'Ingresso' },
     beds: { double: 'Un letto matrimoniale', twin: 'Due letti singoli' },
     note: 'Pianta inventata, non in scala.',
   },
 
   amenities: {
+    eyebrow: 'Servizi',
     title: 'In casa trovi',
     groups: { comfort: 'Per stare bene', kitchen: 'In cucina', sleep: 'Letto e bagno', building: 'Nel palazzo' },
     items: {
@@ -123,6 +125,7 @@ export default {
   },
 
   gallery: {
+    eyebrow: 'Foto',
     title: 'Guardati intorno',
     note: 'Immagini create con l’intelligenza artificiale.',
     filter: 'Filtra le foto',
@@ -147,11 +150,13 @@ export default {
   },
 
   around: {
+    eyebrow: 'Dintorni',
     title: 'Il mare da una parte, il centro dall’altra',
     lead: 'Madonnella è un quartiere vero, tra il teatro Petruzzelli e la spiaggia cittadina. Il cerchio sulla mappa indica la zona: un indirizzo non c’è, perché la casa è inventata.',
     minutes: '{n} min',
     walk: 'Minuti a piedi stimati dal centro della zona.',
     zone: 'Zona indicativa',
+    kinds: { culture: 'Cultura', sea: 'Mare', history: 'Storia', night: 'Sera', transport: 'Trasporti' },
     mapLabel: 'Mappa dei dintorni',
     mapError: 'La mappa non si è caricata. I tempi a piedi nell’elenco restano validi.',
     places: {
@@ -165,7 +170,7 @@ export default {
       sannicola: { name: 'Basilica di San Nicola', text: 'Il santo di Bari, in una chiesa romanica.' },
       castello: { name: 'Castello Svevo', text: 'Il castello ai margini della città vecchia.' },
     },
-    dayTitle: 'Una giornata, tre luci',
+    dayTitle: 'Una giornata a Bari',
     day: {
       breakfast: { title: 'Focaccia e caffè', text: 'Al tavolo della cucina, con la finestra aperta.' },
       oldtown: { title: 'Bari Vecchia', text: 'San Nicola, il castello e i vicoli, prima che faccia caldo.' },
@@ -177,9 +182,12 @@ export default {
   },
 
   info: {
+    eyebrow: 'Informazioni',
     title: 'Prima di partire',
-    checkin: { title: 'Arrivo', text: 'Dalle {from} alle {to}, con un codice sulla porta.' },
+    checkin: { title: 'Arrivo', text: 'Dalle {from} alle {to}.' },
     checkout: { title: 'Partenza', text: 'Entro le {time}.' },
+    selfcheckin: { title: 'Arrivo autonomo', text: 'Sulla porta c’è una tastiera: si entra con un codice, senza appuntamento per le chiavi.' },
+    lift: { title: 'Terzo piano', text: 'C’è l’ascensore, comodo con valigie e passeggini.' },
     arrive: {
       title: 'Come arrivare',
       airport: 'Dall’aeroporto di Bari: treno fino a Bari Centrale, circa 20 minuti.',
@@ -194,11 +202,12 @@ export default {
       airport: { q: 'Come si arriva dall’aeroporto?', a: 'In treno fino a Bari Centrale, poi a piedi o in taxi.' },
       early: { q: 'Si può arrivare prima delle 15:00?', a: 'Se la casa è pronta sì. Basta scriverlo nel messaggio.' },
       kids: { q: 'Va bene per chi viaggia con bambini?', a: 'Sì: la camera doppia ha due letti singoli e il palazzo ha l’ascensore.' },
-      shutters: { q: 'Perché tutte queste persiane?', a: 'A Bari d’estate servono: tengono fuori il caldo e lasciano passare l’aria. Qui decidono anche i colori del sito: prova a cambiare ora in cima alla pagina.' },
+      shutters: { q: 'Perché tutte queste persiane?', a: 'A Bari d’estate servono: tengono fuori il caldo e lasciano passare l’aria. Nella controra, il primo pomeriggio, si chiudono e si riposa.' },
     },
   },
 
   book: {
+    eyebrow: 'Prenota',
     title: 'Quando arrivi?',
     lead: 'Compila il modulo e guarda la richiesta che ne esce. È una simulazione: non viene inviato né salvato nulla.',
     checkin: 'Arrivo',
@@ -213,6 +222,7 @@ export default {
     messagePlaceholder: 'Per esempio, a che ora arrivi',
     nights: '{n} notti',
     night: '1 notte',
+    pickDates: 'Scegli le date',
     submit: 'Simula la richiesta',
     errorMissing: 'Scegli la data di arrivo e quella di partenza.',
     errorPast: 'La data di arrivo è già passata.',
@@ -227,7 +237,7 @@ export default {
 
   footer: {
     demo: 'Casa Mezzaluce è inventata: nome, stanze e contatti non corrispondono a una struttura vera. Le immagini sono create con l’intelligenza artificiale.',
-    area: 'Zona',
+    explore: 'Esplora',
     district: 'Quartiere Madonnella, Bari',
     contact: 'Contatto finto',
     project: 'Il progetto',

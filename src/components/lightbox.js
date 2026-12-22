@@ -29,6 +29,8 @@ export function openLightbox(items, startIndex = 0) {
   const show = (next) => {
     index = (next + items.length) % items.length;
     const item = items[index];
+    image.classList.remove('is-loaded');
+    image.onload = () => image.classList.add('is-loaded');
     image.src = item.src;
     image.alt = item.alt;
     caption.textContent = `${index + 1} / ${items.length} · ${item.alt}`;

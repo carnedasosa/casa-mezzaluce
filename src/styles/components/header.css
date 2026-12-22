@@ -1,0 +1,241 @@
+.demo-bar {
+  padding: 0.5rem var(--gutter);
+  background: var(--grafite);
+  color: var(--on-dark);
+  font-size: var(--fs-xs);
+  text-align: center;
+}
+
+.demo-bar a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--header-h);
+  /* L'apertura passa sotto l'intestazione, che all'inizio è trasparente. */
+  margin-bottom: calc(var(--header-h) * -1);
+}
+
+.header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transition:
+    background-color 0.4s var(--ease-out),
+    box-shadow 0.4s var(--ease-out);
+}
+
+/* Lo sfondo sfocato sta su uno pseudo-elemento: un backdrop-filter sull'header
+   diventerebbe il containing block del menu mobile (position: fixed),
+   che verrebbe ritagliato all'altezza dell'header. */
+.header.is-scrolled::before {
+  background: rgb(245 239 230 / 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 1px 0 var(--line);
+}
+
+.header__inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: var(--grafite);
+}
+
+.brand__divider {
+  width: 1px;
+  height: 28px;
+  background: currentColor;
+  opacity: 0.4;
+}
+
+.brand__name {
+  display: grid;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.brand__name small {
+  font-size: 0.6rem;
+  letter-spacing: 0.5em;
+  margin-top: 0.3rem;
+  opacity: 0.7;
+}
+
+.nav {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.nav__list {
+  display: flex;
+  gap: 1.75rem;
+}
+
+.nav__link {
+  position: relative;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  padding-block: 0.4rem;
+}
+
+.nav__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.nav__link:hover::after,
+.nav__link.is-active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.lang {
+  display: flex;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px;
+}
+
+.lang__btn {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  color: var(--text-soft);
+}
+
+.lang__btn[aria-pressed='true'] {
+  background: var(--grafite);
+  color: var(--calce);
+}
+
+.burger {
+  display: none;
+  width: 44px;
+  height: 44px;
+  position: relative;
+}
+
+.burger span {
+  position: absolute;
+  left: 11px;
+  right: 11px;
+  height: 1.5px;
+  background: var(--grafite);
+  transition: transform 0.4s var(--ease-out);
+}
+
+.burger span:first-child {
+  top: 18px;
+}
+
+.burger span:last-child {
+  top: 25px;
+}
+
+.header.is-open .burger span:first-child {
+  transform: translateY(3.5px) rotate(45deg);
+}
+
+.header.is-open .burger span:last-child {
+  transform: translateY(-3.5px) rotate(-45deg);
+}
+
+@media (max-width: 1080px) {
+  .header__inner {
+    gap: 1rem;
+  }
+
+  .header__cta {
+    margin-left: auto;
+  }
+
+  .burger {
+    display: block;
+  }
+
+  .nav {
+    position: fixed;
+    inset: var(--menu-top, var(--header-h)) 0 0;
+    margin: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 2rem var(--gutter) 3rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--calce);
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+    transition:
+      clip-path 0.6s var(--ease-in-out),
+      visibility 0s 0.6s;
+  }
+
+  .header.is-open .nav {
+    clip-path: inset(0);
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  .nav__list {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .nav__link {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 0.9rem + 4.5vh, 2.6rem);
+    line-height: 1.2;
+  }
+
+  .header.is-open::before {
+    background: var(--calce);
+  }
+}
+
+/* Telefono in orizzontale: menu più compatto */
+@media (max-width: 1080px) and (max-height: 500px) {
+  .nav {
+    padding-block: 1rem 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand__divider,
+  .brand__name small {
+    display: none;
+  }
+
+  .brand__name {
+    font-size: 1.1rem;
+  }
+}

@@ -10,7 +10,11 @@ export default {
     <p class="demo-bar">${t('demo.bar')} <a href="${site.repo}">${t('demo.code')}</a></p>
     <header class="header" data-header>
       <div class="header__inner container">
-        <a class="brand" href="#top">${logoMark({ size: 30 })}<span>${site.name}</span></a>
+        <a class="brand" href="#top" aria-label="${site.name}">
+          ${logoMark({ size: 36 })}
+          <span class="brand__divider" aria-hidden="true"></span>
+          <span class="brand__name">Mezzaluce<small>Bari</small></span>
+        </a>
 
         <nav class="nav" id="site-nav" aria-label="${t('nav.menu')}">
           <ul class="nav__list">
@@ -26,7 +30,7 @@ export default {
         <a class="btn btn--small btn--solid header__cta" href="#book">${t('nav.book')}</a>
 
         <button class="burger" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="${t('nav.menu')}">
-          <span></span><span></span><span></span>
+          <span></span><span></span>
         </button>
       </div>
     </header>
@@ -44,8 +48,8 @@ export default {
     };
 
     burger.addEventListener('click', () => {
-      // Il menu parte dall'altezza dell'intestazione: la porto in cima, sotto non resta la barra demo.
-      if (!header.classList.contains('is-open')) header.scrollIntoView({ behavior: 'instant' });
+      // In cima alla pagina, sopra l'intestazione c'è la barra demo: il menu parte da sotto entrambe.
+      header.style.setProperty('--menu-top', `${header.getBoundingClientRect().bottom}px`);
       setOpen(!header.classList.contains('is-open'));
     });
     $$('.nav__link, .brand, .header__cta', header).forEach((a) => a.addEventListener('click', () => setOpen(false)));
@@ -59,10 +63,14 @@ export default {
         burger.focus();
       }
     };
-    const desktop = window.matchMedia('(min-width: 961px)');
+    const desktop = window.matchMedia('(min-width: 1081px)');
     const onBreakpoint = (e) => e.matches && setOpen(false);
     document.addEventListener('keydown', onKey);
     desktop.addEventListener('change', onBreakpoint);
+
+    const onScroll = () => header.classList.toggle('is-scrolled', header.getBoundingClientRect().top <= 0);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
 
     // Evidenzia la sezione che si sta leggendo.
     const navLinks = new Map($$('.nav__link', header).map((a) => [a.hash.slice(1), a]));
@@ -76,6 +84,7 @@ export default {
     });
 
     return () => {
+      window.removeEventListener('scroll', onScroll);
       document.removeEventListener('keydown', onKey);
       desktop.removeEventListener('change', onBreakpoint);
       spy.disconnect();

@@ -14,10 +14,23 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 400 var(--fs-md) / 1.6 var(--font-body);
-  transition:
-    background-color 0.9s,
-    color 0.5s;
+  font-family: var(--font-body);
+  font-size: var(--fs-md);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* Grana leggera, come l'intonaco a calce */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 body.no-scroll {
@@ -30,33 +43,29 @@ svg {
   max-width: 100%;
 }
 
+img {
+  height: auto;
+}
+
 h1,
 h2,
 h3,
-h4,
 p,
 ul,
 ol,
-dl,
-dd,
-figure,
-blockquote,
-fieldset {
+figure {
   margin: 0;
 }
 
 ul,
-ol,
-fieldset,
-legend {
+ol {
   padding: 0;
-  border: 0;
   list-style: none;
 }
 
 a {
   color: inherit;
-  text-underline-offset: 0.2em;
+  text-decoration: none;
 }
 
 button,
@@ -67,39 +76,35 @@ textarea {
 }
 
 button {
-  padding: 0;
-  border: 0;
-  background: none;
   cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
 }
 
-[hidden] {
-  display: none !important;
+address {
+  font-style: normal;
 }
 
 :focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 2px solid var(--terracotta);
   outline-offset: 3px;
 }
 
-main:focus,
-.book__done:focus {
-  outline: none;
-}
-
 ::selection {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--mattone);
+  color: var(--calce);
 }
 
 .skip-link {
   position: absolute;
   left: 1rem;
-  top: -5rem;
-  z-index: 50;
+  top: -4rem;
+  z-index: 300;
   padding: 0.75rem 1rem;
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--grafite);
+  color: var(--calce);
+  border-radius: var(--radius-sm);
 }
 
 .skip-link:focus {
@@ -107,15 +112,12 @@ main:focus,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
   }
 }

@@ -36,12 +36,15 @@ export function icon(name, { size = 24, label } = {}) {
   return `<svg class="icon icon--${name}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ${a11y}>${paths[name] ?? ''}</svg>`;
 }
 
-/** Marchio: un sole visto attraverso le stecche di una persiana. */
-export function logoMark({ size = 40 } = {}) {
-  return `<svg class="logo-mark" width="${size}" height="${size}" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">
-    <path d="M24 4a20 20 0 0 1 18.3 12H5.7A20 20 0 0 1 24 4Z"/>
-    <path d="M4.6 19.5h38.8a20 20 0 0 1 .5 6.5H4.1a20 20 0 0 1 .5-6.5Z"/>
-    <path d="M5 30h38a20 20 0 0 1-2 4.3H7A20 20 0 0 1 5 30Z"/>
-    <path d="M10.3 38.6h27.4a20 20 0 0 1-3.2 2.4h-21a20 20 0 0 1-3.2-2.4Z"/>
+/** Marchio: una lunetta, la mezza finestra sopra le porte dei palazzi. */
+export const lunette = [
+  'M5 38a19 19 0 0 1 38 0Z',
+  'M16 38a8 8 0 0 1 16 0',
+  'M24 30V19M18.3 32.3 10.6 24.6M29.7 32.3l7.7-7.7',
+];
+
+export function logoMark({ size = 40, animated = false } = {}) {
+  return `<svg class="logo-mark${animated ? ' logo-mark--draw' : ''}" width="${size}" height="${size}" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    ${lunette.map((d) => `<path pathLength="1" d="${d}"/>`).join('')}
   </svg>`;
 }

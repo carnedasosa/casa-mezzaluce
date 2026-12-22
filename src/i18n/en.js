@@ -22,53 +22,53 @@ export default {
     lang: 'Language',
   },
 
-  hero: {
-    title: 'The home that changes with the light',
-    lead: 'Two bedrooms on the third floor in the Madonnella district, a {n}-minute walk from the Bari seafront.',
-    ctaBook: 'Choose your dates',
-    ctaTour: 'See the rooms',
-    chooser: 'Choose the time',
-    alt: {
-      morning: 'The living room in the morning, with green shutters ajar and sunlight on the sofa',
-      afternoon: 'The same living room in the early afternoon: closed shutters and stripes of sun on the floor',
-      evening: 'The same living room in the evening, with open shutters and the lamp on',
-    },
-  },
+  motto: 'Here the sun comes in line by line',
 
-  moments: {
-    morning: { name: 'Morning', time: '9:00', text: 'Shutters ajar, the first sun reaches the sofa.' },
-    afternoon: { name: 'Controra', time: '14:30', text: 'Too hot outside. Close the shutters and rest.' },
-    evening: { name: 'Evening', time: '21:00', text: 'Everything opens again and the lamp goes on.' },
+  hero: {
+    kicker: 'Holiday home · Bari',
+    titleTop: 'Shade & light',
+    titleBottom: 'steps from the seafront',
+    lead: 'Two bedrooms on the third floor in the Madonnella district, with green shutters, cement tiles and a balcony that looks towards the sea.',
+    ctaBook: 'Choose your dates',
+    ctaTour: 'Step inside',
+    scroll: 'Scroll',
+    stats: { guests: 'guests', sqm: 'm² of space', walk: 'min to the seafront' },
+    alt: 'The living room in the morning, with green shutters ajar and sunlight on the sofa',
   },
 
   intro: {
+    eyebrow: 'Welcome',
     title: 'In Bari, early afternoon is called controra.',
     body: 'It is the hour when the streets empty and the shutters close. Casa Mezzaluce is designed around that hour: white walls, cool cement tiles underfoot and striped light that moves from room to room.',
-    facts: { guests: 'guests', bedrooms: 'bedrooms', sqm: 'm²', floor: 'floor, with a lift' },
-    alt: 'Stripes of sunlight on the cement tiles, next to the mustard armchair',
+    signature: 'Enjoy your controra.',
   },
 
-  story: { title: 'One room at a time' },
+  story: { eyebrow: 'The home', title: 'One room at a time' },
 
   rooms: {
     living: {
       name: 'Living room',
+      title: 'A French window onto the balcony',
       text: 'The French window opens onto the balcony and sets the light for the whole room. Linen sofa, mustard armchair and a coffee table with lemons.',
     },
     kitchen: {
       name: 'Kitchen',
+      title: 'As green as the shutters',
       text: 'Cabinets as green as the shutters, a marble worktop and an oak table for four. Everything you need for a slow breakfast or a proper dinner.',
     },
     bedroom: {
       name: 'Main bedroom',
+      title: 'Oak and linen',
       text: 'A double bed with an oak headboard and linen sheets. You can adjust the shutters from the bed, almost without getting up.',
     },
     twin: {
       name: 'Twin bedroom',
+      title: 'Two beds and a desk',
       text: 'Two single beds and a desk under the window. Good for children, for two friends or for anyone with work to finish.',
     },
     bath: {
       name: 'Bathroom',
+      title: 'Sage and natural light',
       text: 'Sage green tiles, a walk-in shower and a real window, with its own green shutter.',
     },
   },
@@ -90,17 +90,19 @@ export default {
   },
 
   sleep: {
+    eyebrow: 'Sleeping',
     title: 'Who sleeps where',
     lead: 'Four people in two bedrooms. Choose a bedroom to see it on the plan.',
     guests: '{n} guests',
     guest: '{n} guest',
-    plan: 'Floor plan',
-    zones: { bedroom: 'Main bedroom', twin: 'Twin bedroom', living: 'Living room', kitchen: 'Kitchen', bath: 'Bathroom', hall: 'Hallway', balcony: 'Balcony' },
+    total: 'Total capacity',
+    zones: { bedroom: 'Main bedroom', twin: 'Twin bedroom', living: 'Living room', kitchen: 'Kitchen', bath: 'Bathroom', entrance: 'Entrance' },
     beds: { double: 'One double bed', twin: 'Two single beds' },
     note: 'Fictional plan, not to scale.',
   },
 
   amenities: {
+    eyebrow: 'Amenities',
     title: 'What you will find',
     groups: { comfort: 'Comfort', kitchen: 'In the kitchen', sleep: 'Bed and bath', building: 'In the building' },
     items: {
@@ -123,6 +125,7 @@ export default {
   },
 
   gallery: {
+    eyebrow: 'Photos',
     title: 'Have a look around',
     note: 'Images created with artificial intelligence.',
     filter: 'Filter photos',
@@ -147,11 +150,13 @@ export default {
   },
 
   around: {
+    eyebrow: 'Around',
     title: 'The sea on one side, the centre on the other',
     lead: 'Madonnella is a real district, between the Petruzzelli theatre and the city beach. The circle on the map shows the area: there is no address, because the home is fictional.',
     minutes: '{n} min',
     walk: 'Estimated walking time from the centre of the area.',
     zone: 'Approximate area',
+    kinds: { culture: 'Culture', sea: 'Sea', history: 'History', night: 'Evening', transport: 'Transport' },
     mapLabel: 'Map of the area',
     mapError: 'The map did not load. The walking times in the list are still valid.',
     places: {
@@ -165,7 +170,7 @@ export default {
       sannicola: { name: 'Basilica of San Nicola', text: 'The patron saint of Bari, in a Romanesque church.' },
       castello: { name: 'Swabian Castle', text: 'The castle on the edge of the old town.' },
     },
-    dayTitle: 'One day, three lights',
+    dayTitle: 'A day in Bari',
     day: {
       breakfast: { title: 'Focaccia and coffee', text: 'At the kitchen table, with the window open.' },
       oldtown: { title: 'The old town', text: 'San Nicola, the castle and the alleys, before it gets hot.' },
@@ -177,9 +182,12 @@ export default {
   },
 
   info: {
+    eyebrow: 'Information',
     title: 'Before you travel',
-    checkin: { title: 'Arrival', text: 'From {from} to {to}, with a code at the door.' },
+    checkin: { title: 'Arrival', text: 'From {from} to {to}.' },
     checkout: { title: 'Departure', text: 'By {time}.' },
+    selfcheckin: { title: 'Self check-in', text: 'There is a keypad on the door: you enter with a code, with no appointment for the keys.' },
+    lift: { title: 'Third floor', text: 'There is a lift, handy with suitcases and pushchairs.' },
     arrive: {
       title: 'Getting here',
       airport: 'From Bari airport: train to Bari Centrale, about 20 minutes.',
@@ -194,11 +202,12 @@ export default {
       airport: { q: 'How do I get here from the airport?', a: 'By train to Bari Centrale, then on foot or by taxi.' },
       early: { q: 'Can I arrive before 15:00?', a: 'Yes, if the home is ready. Just say so in your message.' },
       kids: { q: 'Is it suitable for children?', a: 'Yes: the twin bedroom has two single beds and the building has a lift.' },
-      shutters: { q: 'Why all these shutters?', a: 'In a Bari summer you need them: they keep the heat out and let the air in. Here they also set the colours of the website: try changing the time at the top of the page.' },
+      shutters: { q: 'Why all these shutters?', a: 'In a Bari summer you need them: they keep the heat out and let the air in. During controra, the early afternoon, you close them and rest.' },
     },
   },
 
   book: {
+    eyebrow: 'Book',
     title: 'When are you coming?',
     lead: 'Fill in the form to see the request it creates. This is a simulation: nothing is sent or saved.',
     checkin: 'Arrival',
@@ -213,6 +222,7 @@ export default {
     messagePlaceholder: 'For example, your arrival time',
     nights: '{n} nights',
     night: '1 night',
+    pickDates: 'Choose your dates',
     submit: 'Simulate the request',
     errorMissing: 'Choose an arrival and a departure date.',
     errorPast: 'The arrival date is in the past.',
@@ -227,7 +237,7 @@ export default {
 
   footer: {
     demo: 'Casa Mezzaluce is fictional: its name, rooms and contact details do not belong to a real property. The images were created with artificial intelligence.',
-    area: 'Area',
+    explore: 'Explore',
     district: 'Madonnella district, Bari',
     contact: 'Fake contact',
     project: 'The project',
