@@ -15,15 +15,15 @@ export function icon(name, { size = 24, label } = {}) {
   return `<svg class="icon icon--${name}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ${a11y}>${paths[name] ?? ''}</svg>`;
 }
 
-/** Marchio: una lunetta, la mezza finestra sopra le porte dei palazzi. */
-const lunette = [
-  'M5 38a19 19 0 0 1 38 0Z',
-  'M16 38a8 8 0 0 1 16 0',
-  'M24 30V19M18.3 32.3 10.6 24.6M29.7 32.3l7.7-7.7',
+/** Marchio: una cementina, la piastrella dei pavimenti di casa. */
+const tile = [
+  'M6 6h36v36H6Z',
+  'M24 6l18 18-18 18L6 24Z',
+  'M24 17l7 7-7 7-7-7Z',
 ];
 
 export function logoMark({ size = 40, animated = false } = {}) {
   return `<svg class="logo-mark${animated ? ' logo-mark--draw' : ''}" width="${size}" height="${size}" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    ${lunette.map((d) => `<path pathLength="1" d="${d}"/>`).join('')}
+    ${tile.map((d) => `<path pathLength="1" d="${d}"/>`).join('')}
   </svg>`;
 }

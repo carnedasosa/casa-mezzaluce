@@ -4,7 +4,7 @@ import { rooms } from '../data/rooms.js';
 
 /**
  * Racconto "stanza per stanza": i testi scorrono, l'immagine resta
- * incorniciata in un arco fisso e cambia con la stanza attiva.
+ * ferma accanto e cambia con la stanza attiva.
  */
 export default {
   render: () => html`
@@ -19,7 +19,7 @@ export default {
             ${rooms.map(
               (room, i) => html`
                 <li class="story__step${i === 0 ? ' is-active' : ''}" data-step="${i}">
-                  ${picture(room.image, { sizes: '100vw', attrs: 'class="story__inline arch" loading="lazy"' })}
+                  ${picture(room.image, { sizes: '100vw', attrs: 'class="story__inline" loading="lazy"' })}
                   <h3 class="story__name">${t(`rooms.${room.id}.name`)}</h3>
                   <p class="story__title">${t(`rooms.${room.id}.title`)}</p>
                   <p class="story__text">${t(`rooms.${room.id}.text`)}</p>
@@ -31,7 +31,7 @@ export default {
           </ol>
 
           <div class="story__media" aria-hidden="true">
-            <div class="story__frame arch">
+            <div class="story__frame">
               ${rooms.map(
                 (room, i) => picture(room.image, { sizes: '75vw', attrs: `class="story__img${i === 0 ? ' is-active' : ''}" data-img="${i}" loading="lazy"` }),
               )}

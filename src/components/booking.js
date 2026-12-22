@@ -3,7 +3,7 @@ import { t } from '../core/i18n.js';
 import { site } from '../config/site.js';
 import { composeMessage, guestsLabel, nightsLabel, validateRequest } from '../services/booking.js';
 import { addDays, nightsBetween, toInputDate } from '../utils/dates.js';
-import { icon, logoMark } from './icons.js';
+import { icon } from './icons.js';
 
 const today = () => toInputDate(new Date());
 
@@ -21,10 +21,7 @@ export default {
 
         <div>
           <form class="book-form" data-booking novalidate>
-            <div class="book-form__crown" aria-hidden="true">
-              ${logoMark({ size: 40 })}
-              <p>${t('book.pickDates')}</p>
-            </div>
+            <p class="book-form__crown">${t('book.pickDates')}</p>
             <div class="book-form__dates">
               <label class="field"><span class="field__label">${t('book.checkin')}</span><input type="date" name="checkin" required aria-describedby="book-summary" /></label>
               <label class="field"><span class="field__label">${t('book.checkout')}</span><input type="date" name="checkout" required aria-describedby="book-summary" /></label>
@@ -45,10 +42,7 @@ export default {
           </form>
 
           <div class="book-form book-form__done" data-done tabindex="-1" hidden>
-            <div class="book-form__crown">
-              ${logoMark({ size: 40 })}
-              <p>${t('book.doneTitle')}</p>
-            </div>
+            <p class="book-form__crown">${t('book.doneTitle')}</p>
             <p>${t('book.doneText')}</p>
             <blockquote data-message></blockquote>
             <button class="btn btn--ghost" type="button" data-again>${t('book.again')}</button>

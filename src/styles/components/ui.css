@@ -27,15 +27,6 @@
   background: var(--accent-hover);
 }
 
-.btn--light {
-  background: var(--calce);
-  color: var(--mattone);
-}
-
-.btn--light:hover {
-  background: var(--calce-2);
-}
-
 .btn--ghost {
   border-color: var(--line);
   color: var(--text);
@@ -43,16 +34,6 @@
 
 .btn--ghost:hover {
   border-color: var(--text);
-}
-
-.btn--ghost-light {
-  border-color: rgb(247 248 244 / 0.6);
-  color: var(--calce);
-}
-
-.btn--ghost-light:hover {
-  background: var(--calce);
-  color: var(--grafite);
 }
 
 .btn--small {

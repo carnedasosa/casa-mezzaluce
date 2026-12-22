@@ -30,8 +30,8 @@
 
 .guests__dot {
   width: 30px;
-  height: 38px;
-  border-radius: 15px 15px 5px 5px;
+  height: 30px;
+  border-radius: var(--radius-sm);
   background: var(--sabbia);
   transition:
     background-color 0.35s var(--ease-out),

@@ -30,22 +30,6 @@
     box-shadow 0.4s var(--ease-out);
 }
 
-/* In cima l'intestazione sta sul mattone dell'apertura: testo chiaro.
-   Scorrendo, o con il menu aperto, prende lo sfondo della pagina. */
-.header {
-  color: var(--calce);
-}
-
-.header.is-scrolled,
-.header.is-open {
-  color: var(--text);
-}
-
-.header:not(.is-scrolled, .is-open) .header__cta {
-  background: var(--calce);
-  color: var(--mattone);
-}
-
 .header.is-scrolled::before {
   background: var(--calce);
   box-shadow: 0 1px 0 var(--line);

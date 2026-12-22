@@ -1,12 +1,13 @@
 /*
- * Hero: su desktop la foto incorniciata nell'arco si allarga
+ * Hero: su desktop la foto, appoggiata sul pavimento di cementine, si allarga
  * fino a riempire lo schermo mentre si scorre (--p da 0 a 1).
  */
 .hero {
   --p: 0;
-  --top: calc(var(--header-h) + 3vh);
-  --side: 52vw;
-  --arch-r: 22vw;
+  --tile: 84px;
+  --floor: calc(var(--tile) * 2);
+  --top: calc(var(--header-h) + 2vh);
+  --side: 50vw;
   position: relative;
   height: 210vh;
 }
@@ -17,8 +18,15 @@
   height: 100vh;
   min-height: 640px;
   overflow: hidden;
-  background: var(--mattone);
-  color: var(--calce);
+}
+
+/* Il pavimento: due file di piastrelle intere */
+.hero__sticky::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--floor);
+  background: var(--cementina) 0 0 / var(--tile);
 }
 
 .hero__copy {
@@ -30,7 +38,7 @@
   /* `safe`: se il contenuto è più alto dello spazio disponibile non
      sborda verso l'alto finendo sotto l'header. */
   justify-content: safe center;
-  padding-top: calc(var(--header-h) + 1.5rem);
+  padding-block: calc(var(--header-h) + 1.5rem) calc(var(--floor) + 1rem);
   opacity: calc(1 - var(--p) * 2.2);
   transform: translateY(calc(var(--p) * -120px));
 }
@@ -46,6 +54,7 @@
   line-height: 0.92;
   letter-spacing: -0.02em;
   max-width: 13ch;
+  color: var(--mattone);
 }
 
 .hero__line {
@@ -115,29 +124,27 @@
   transform: none;
 }
 
-.hero__arch {
+.hero__photo {
   --q: calc(1 - var(--p));
   position: absolute;
   inset: 0;
   z-index: 1;
   clip-path: inset(
-    calc(var(--top) * var(--q)) calc(var(--gutter) * var(--q)) calc(16vh * var(--q)) calc(var(--side) * var(--q))
-      round calc(var(--arch-r) * var(--q)) calc(var(--arch-r) * var(--q)) calc(var(--radius-sm) * var(--q))
-      calc(var(--radius-sm) * var(--q))
+    calc(var(--top) * var(--q)) calc(var(--gutter) * var(--q)) calc(var(--tile) * var(--q)) calc(var(--side) * var(--q))
   );
 }
 
-.hero__arch img {
+.hero__photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center;
-  /* All'inizio la foto è spostata: la portafinestra sta al centro dell'arco. */
-  transform: translateX(calc(var(--q) * 24%));
+  /* All'inizio la foto è spostata: la portafinestra sta al centro del riquadro. */
+  transform: translateX(calc(var(--q) * 23%));
   animation: hero-zoom 2.2s var(--ease-out) both;
 }
 
-.hero__arch::after {
+.hero__photo::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -152,9 +159,17 @@
   }
 }
 
+/* Schermi bassi: piastrelle più piccole, così il testo ci sta */
+@media (max-height: 800px) {
+  .hero {
+    --tile: 56px;
+  }
+}
+
 /* Mobile e tablet: layout impilato, niente scroll-pinning */
 @media (max-width: 900px) {
   .hero {
+    --tile: 48px;
     height: auto;
   }
 
@@ -164,11 +179,11 @@
     min-height: 0;
     display: flex;
     flex-direction: column;
-    padding-bottom: 3rem;
+    padding-bottom: var(--tile);
   }
 
   .hero__copy {
-    padding-top: calc(var(--header-h) + 2rem);
+    padding-block: calc(var(--header-h) + 2rem) 0;
     opacity: 1;
     transform: none;
   }
@@ -177,17 +192,15 @@
     max-width: none;
   }
 
-  .hero__arch {
+  .hero__photo {
     position: relative;
     inset: auto;
     margin: 2.5rem var(--gutter) 0;
     aspect-ratio: 4 / 5;
     clip-path: none;
-    border-radius: 999px 999px var(--radius) var(--radius);
-    overflow: hidden;
   }
 
-  .hero__arch img {
+  .hero__photo img {
     transform: none;
   }
 }

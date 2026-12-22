@@ -39,6 +39,7 @@
   --section: clamp(4.5rem, 3rem + 5vw, 7.5rem);
   --container: 1280px;
   --radius: 6px;
+  --cementina: url('/cementina.svg');
   --radius-sm: 4px;
   --header-h: 76px;
 

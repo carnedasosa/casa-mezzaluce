@@ -14,7 +14,6 @@ async function createMap(container, list) {
   const center = [site.zone.lat, site.zone.lng];
 
   const map = L.map(container, { scrollWheelZoom: false, zoomControl: false }).setView(center, 15);
-  // In alto a sinistra i pulsanti finirebbero sotto la curva dell'arco.
   L.control.zoom({ position: 'bottomleft' }).addTo(map);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
@@ -76,7 +75,7 @@ export default {
             )}
           </ol>
             <p class="around__note">${t('around.walk')}</p></div>
-          <div class="map arch-soft" data-map role="region" aria-label="${t('around.mapLabel')}"></div>
+          <div class="map" data-map role="region" aria-label="${t('around.mapLabel')}"></div>
         </div>
 
         <div class="day">

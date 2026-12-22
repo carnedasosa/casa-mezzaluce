@@ -8,12 +8,12 @@
   gap: 1.25rem;
   background: var(--mattone);
   color: var(--calce);
-  clip-path: inset(0 0 0 0 round 0);
+  clip-path: inset(0 0 0 0);
   transition: clip-path 1s var(--ease-in-out);
 }
 
 .intro-curtain.is-leaving {
-  clip-path: inset(0 0 100% 0 round 0 0 50% 50%);
+  clip-path: inset(0 0 100% 0);
 }
 
 .intro-curtain__name {

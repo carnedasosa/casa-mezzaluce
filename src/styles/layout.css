@@ -46,14 +46,3 @@
 .section--dark .lead {
   color: var(--on-dark-soft);
 }
-
-/* Forma ad arco: il filo conduttore visivo del sito */
-.arch {
-  border-radius: 999px 999px var(--radius) var(--radius);
-  overflow: hidden;
-}
-
-.arch-soft {
-  border-radius: 220px 220px var(--radius) var(--radius);
-  overflow: hidden;
-}

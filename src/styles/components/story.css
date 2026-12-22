@@ -64,6 +64,9 @@
 .story__frame {
   position: relative;
   flex: 1;
+  overflow: hidden;
+  border-bottom: 56px solid transparent;
+  background: var(--cementina) 0 100% / 56px 56px repeat-x border-box;
 }
 
 .story__img {

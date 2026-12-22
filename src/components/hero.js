@@ -24,13 +24,13 @@ export default {
             </h1>
             <p class="hero__lead">${t('hero.lead')}</p>
             <div class="hero__actions">
-              <a class="btn btn--light" href="#book">${t('hero.ctaBook')}</a>
-              <a class="btn btn--ghost-light" href="#story">${t('hero.ctaTour')}</a>
+              <a class="btn btn--solid" href="#book">${t('hero.ctaBook')}</a>
+              <a class="btn btn--ghost" href="#story">${t('hero.ctaTour')}</a>
             </div>
             <p class="hero__facts">${t('hero.facts', { ...site.capacity, sqm: site.capacity.sizeSqm, walk: minutesTo('pinacoteca') })}</p>
           </div>
 
-          <figure class="hero__arch">${picture('living-morning', { alt: t('hero.alt'), attrs: 'fetchpriority="high"' })}</figure>
+          <figure class="hero__photo">${picture('living-morning', { alt: t('hero.alt'), attrs: 'fetchpriority="high"' })}</figure>
         </div>
       </section>
     `;

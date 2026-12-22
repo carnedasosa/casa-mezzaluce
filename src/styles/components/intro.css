@@ -14,14 +14,21 @@
   text-wrap: pretty;
 }
 
-/* Due archi uguali e vicini: una bifora */
-.intro__window {
+/* Due foto vicine, su una fila di piastrelle */
+.intro__photos {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0.75rem;
+  column-gap: 0.75rem;
 }
 
-.intro__window img {
+.intro__photos::after {
+  content: '';
+  grid-column: 1 / -1;
+  height: 56px;
+  background: var(--cementina) 0 0 / 56px;
+}
+
+.intro__photos img {
   width: 100%;
   height: 100%;
   aspect-ratio: 1 / 2;
